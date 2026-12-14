@@ -10,9 +10,9 @@ const STORE = {
   // WhatsApp number that receives orders (international format, digits only)
   whatsapp: '201117776327',
   // Bank account customers transfer to with InstaPay. Leave accountNumber empty to send the details on WhatsApp instead.
-  bank: '',
-  accountName: '',
-  accountNumber: '',
+  bank: 'EBank (Export Development Bank of Egypt)',
+  accountName: 'WORX',
+  accountNumber: '2020302314501016',
   // Optional InstaPay payment link (starts with https://ipn.eg/...). Leave empty if you don't have one.
   instapayLink: '',
   // Delivery fees in EGP: 0 = free, null = confirmed on WhatsApp
