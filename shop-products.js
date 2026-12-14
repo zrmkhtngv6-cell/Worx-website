@@ -16,8 +16,10 @@ const STORE = {
   // Optional InstaPay payment link (starts with https://ipn.eg/...). Leave empty if you don't have one.
   instapayLink: '',
   // Delivery fees in EGP: 0 = free, null = confirmed on WhatsApp
-  deliveryCairo: null,
+  deliveryCairo: 0,
   deliveryOutsideCairo: null,
+  // Card payments: the address of the WORX payments Worker (see payments/README.md). Empty = card payment off.
+  paymentsUrl: '',
 };
 
 // Shop sections, in the order they appear.
@@ -49,17 +51,19 @@ const SECTIONS = [
 ];
 
 // One entry per product. Sections without products show "Coming soon".
+// The list between the PRODUCTS-JSON markers must stay valid JSON (double quotes, no comments,
+// no comma after the last item), because the card-payment Worker reads prices from it.
 // Photos go in assets/img/products/ (square works best): first = main photo, second = hover photo.
-// price: null shows "Price on request" with an "Ask on WhatsApp" button instead of "Add to cart".
-// oldPrice shows a crossed-out price. badge shows a small label on the photo.
+// "price": null shows "Price on request" with an "Ask on WhatsApp" button instead of "Add to cart".
+// "oldPrice" shows a crossed-out price. "badge" shows a small label on the photo.
 //
 // Example:
 //   {
-//     id: 'oak-side-table', section: 'side-tables', price: 4500,
-//     images: ['oak-side-table.jpg', 'oak-side-table-2.jpg'],
-//     name: { en: 'Oak Side Table', ar: 'طاولة جانبية خشب بلوط' },
-//     desc: { en: 'Solid oak top with a hidden drawer.', ar: 'سطح خشب بلوط مع درج مخفي.' },
-//     details: { en: ['50 × 50 × 55 cm'], ar: ['٥٠ × ٥٠ × ٥٥ سم'] },
-//   },
-const PRODUCTS = [
-];
+//     "id": "oak-side-table", "section": "side-tables", "price": 4500,
+//     "images": ["oak-side-table.jpg", "oak-side-table-2.jpg"],
+//     "name": { "en": "Oak Side Table", "ar": "طاولة جانبية خشب بلوط" },
+//     "desc": { "en": "Solid oak top with a hidden drawer.", "ar": "سطح خشب بلوط مع درج مخفي." },
+//     "details": { "en": ["50 × 50 × 55 cm"], "ar": ["٥٠ × ٥٠ × ٥٥ سم"] }
+//   }
+const PRODUCTS = /* PRODUCTS-JSON-START */ [
+] /* PRODUCTS-JSON-END */;

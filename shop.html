@@ -60,8 +60,8 @@
     </nav>
 
     <!-- MOVING STRIP -->
-    <div class="marquee" aria-label="Made in the WORX factory · Order on WhatsApp · Pay by card or InstaPay · Visit our showroom at Park Mall">
-      <div class="marquee__track" aria-hidden="true"><span>Made in the WORX factory</span><i aria-hidden="true">✦</i><span>Order on WhatsApp</span><i aria-hidden="true">✦</i><span>Pay by card or InstaPay</span><i aria-hidden="true">✦</i><span>Visit our showroom at Park Mall</span><i aria-hidden="true">✦</i><span>Made in the WORX factory</span><i aria-hidden="true">✦</i><span>Order on WhatsApp</span><i aria-hidden="true">✦</i><span>Pay by card or InstaPay</span><i aria-hidden="true">✦</i><span>Visit our showroom at Park Mall</span><i aria-hidden="true">✦</i></div>
+    <div class="marquee" aria-label="Made in the WORX factory · Free delivery in Cairo · Pay by card or InstaPay · Visit our showroom at Park Mall">
+      <div class="marquee__track" aria-hidden="true"><span>Made in the WORX factory</span><i aria-hidden="true">✦</i><span>Free delivery in Cairo</span><i aria-hidden="true">✦</i><span>Pay by card or InstaPay</span><i aria-hidden="true">✦</i><span>Visit our showroom at Park Mall</span><i aria-hidden="true">✦</i><span>Made in the WORX factory</span><i aria-hidden="true">✦</i><span>Free delivery in Cairo</span><i aria-hidden="true">✦</i><span>Pay by card or InstaPay</span><i aria-hidden="true">✦</i><span>Visit our showroom at Park Mall</span><i aria-hidden="true">✦</i></div>
     </div>
 
     <!-- BANNER -->
@@ -116,9 +116,9 @@
           <h2>Ordering from the shop</h2>
         </div>
         <div class="faq">
-          <details><summary>How do I order a product?</summary><p>Add products to your cart and tap Checkout. Enter your delivery details, then tap "Send order". Your order opens in WhatsApp, ready to send to us, and we'll confirm it with you there.</p></details>
-          <details><summary>How much is delivery?</summary><p>It depends on the product and your area. Send your order and we'll confirm the delivery fee on WhatsApp before you pay.</p></details>
-          <details><summary>How do I pay?</summary><p>By card (Visa, Mastercard or Meeza) or by InstaPay. Choose at checkout. For card payments, we send you a secure Geidea payment link on WhatsApp once we confirm your order total. For InstaPay, you transfer to our EBank account, shown at checkout, and send us the screenshot.</p></details>
+          <details><summary>How do I order a product?</summary><p>Add products to your cart and tap Checkout. Enter your delivery details and choose how to pay: by card, right here on the page, or by InstaPay. We'll then confirm your order and delivery on WhatsApp.</p></details>
+          <details><summary>How much is delivery?</summary><p>Delivery is free anywhere in Cairo. Outside Cairo, the fee depends on the product and your area, and we'll confirm it on WhatsApp.</p></details>
+          <details><summary>How do I pay?</summary><p>By card (Visa, Mastercard or Meeza) on a secure Geidea page at checkout, or by InstaPay transfer to our EBank account, shown at checkout.</p></details>
           <details><summary>Can I see the products before buying?</summary><p>Yes. You're welcome to visit our showroom in Park Mall, New Cairo. Message us first to check what's on display.</p></details>
           <details><summary>Can you make a piece in a different size or finish?</summary><p>Often, yes. Everything is made in our own factory, so tell us what you need and we'll let you know what's possible.</p></details>
         </div>
@@ -179,7 +179,7 @@
           <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
           <label>Delivery to
             <select name="zone" id="zone">
-              <option value="cairo">Cairo</option>
+              <option value="cairo">Cairo (free delivery)</option>
               <option value="outside">Outside Cairo</option>
             </select>
           </label>
@@ -187,17 +187,16 @@
           <label>Address<textarea name="address" rows="2" autocomplete="street-address" required></textarea></label>
           <label>Notes (optional)<input name="notes"></label>
 
-          <fieldset class="method">
+          <fieldset class="method" id="methodBox" hidden>
             <legend>Payment method</legend>
-            <label class="method__opt"><input type="radio" name="method" value="card" checked><span><strong>Card</strong><small>Visa, Mastercard or Meeza, via a secure Geidea payment link</small></span></label>
-            <label class="method__opt"><input type="radio" name="method" value="instapay"><span><strong>InstaPay</strong><small>Bank transfer to our EBank account</small></span></label>
+            <label class="method__opt"><input type="radio" name="method" value="card"><span><strong>Card</strong><small>Visa, Mastercard or Meeza. Pay now on a secure Geidea page.</small></span></label>
+            <label class="method__opt"><input type="radio" name="method" value="instapay" checked><span><strong>InstaPay</strong><small>Bank transfer to our EBank account</small></span></label>
           </fieldset>
 
-          <div class="pay" id="payCard">
+          <div class="pay" id="payCard" hidden>
             <h3>Pay by card</h3>
-            <p><strong>1.</strong> Tap "Send order". We'll confirm your order and delivery fee on WhatsApp.</p>
-            <p><strong>2.</strong> We'll send you a secure Geidea payment link for the total.</p>
-            <p><strong>3.</strong> Open the link and pay with your card. That's it.</p>
+            <p>Tap "Pay now" and a secure Geidea window opens. Enter your card details there; we never see your card number.</p>
+            <p id="cardOutside" hidden>Delivery outside Cairo isn't included: we'll confirm the fee on WhatsApp and you pay it separately.</p>
           </div>
 
           <div class="pay" id="payInsta">
@@ -215,7 +214,8 @@
             <p data-pay="now"><strong>2.</strong> Tap "Send order" and attach your payment screenshot in WhatsApp.</p>
             <p data-pay="later"><strong>3.</strong> Send us the payment screenshot on WhatsApp.</p>
           </div>
-          <button type="submit" class="btn btn--dark btn--block">Send order on WhatsApp</button>
+          <button type="submit" class="btn btn--dark btn--block" id="sendOrder">Send order on WhatsApp</button>
+          <button type="submit" class="btn btn--dark btn--block" id="payNow" hidden>Pay now</button>
         </form>
 
         <div class="done" id="orderDone" hidden>
@@ -223,8 +223,14 @@
           <h3>Thank you!</h3>
           <p data-pay="now">Your order <strong class="js-order-id"></strong> is ready in WhatsApp. Send the message with your InstaPay screenshot and we'll confirm your order and delivery.</p>
           <p data-pay="later">Your order <strong class="js-order-id"></strong> is ready in WhatsApp. Send it, and we'll reply with the delivery fee and the total to transfer.</p>
-          <p id="doneCard" hidden>Your order <strong class="js-order-id"></strong> is ready in WhatsApp. Send it, and we'll reply with a secure card payment link for the total.</p>
           <a class="btn btn--line-dark btn--block" id="orderResend" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
+        </div>
+
+        <div class="done" id="paidDone" hidden>
+          <div class="done__icon" aria-hidden="true">✓</div>
+          <h3>Payment successful</h3>
+          <p>Thank you! Your order <strong class="js-order-id"></strong> is paid. Tap below to send us your order details on WhatsApp so we can arrange delivery.</p>
+          <a class="btn btn--dark btn--block" id="paidWa" target="_blank" rel="noopener">Send order details on WhatsApp</a>
         </div>
       </div>
 
