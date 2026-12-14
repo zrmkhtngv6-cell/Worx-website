@@ -1,0 +1,65 @@
+// ============================================================
+//  WORX Shop settings and product list
+//  Edit this file to add products, change prices or update
+//  payment details. Both shop.html and shop-ar.html use it.
+// ============================================================
+
+const STORE = {
+  // true = show "xxxx EGP" instead of prices, except for products marked showPrice: true
+  hidePrices: false,
+  // WhatsApp number that receives orders (international format, digits only)
+  whatsapp: '201117776327',
+  // Bank account customers transfer to with InstaPay. Leave accountNumber empty to send the details on WhatsApp instead.
+  bank: '',
+  accountName: '',
+  accountNumber: '',
+  // Optional InstaPay payment link (starts with https://ipn.eg/...). Leave empty if you don't have one.
+  instapayLink: '',
+  // Delivery fees in EGP: 0 = free, null = confirmed on WhatsApp
+  deliveryCairo: null,
+  deliveryOutsideCairo: null,
+};
+
+// Shop sections, in the order they appear.
+//   short: the name under the round icon at the top of the page
+//   icon: a simple line drawing (24x24 SVG paths) used until the section has a photo
+//   photo: optional picture in assets/img/products/ for the round icon and the section tile
+const SECTIONS = [
+  { id: 'side-tables', short: { en: 'Side Tables', ar: 'طاولات جانبية' }, name: { en: 'Side Tables', ar: 'طاولات جانبية' },
+    blurb: { en: 'Compact tables for beside the sofa or bed.', ar: 'طاولات صغيرة بجانب الكنبة أو السرير.' },
+    icon: '<path d="M5 7h14M7 7v13M17 7v13M7 13h10"/>' },
+  { id: 'tv-units', short: { en: 'TV Units', ar: 'وحدات تلفزيون' }, name: { en: 'TV Units', ar: 'وحدات تلفزيون' },
+    blurb: { en: 'Wall and floor units with storage and lighting.', ar: 'وحدات حائط وأرضية بتخزين وإضاءة.' },
+    icon: '<rect x="5" y="3" width="14" height="8" rx="1"/><path d="M2 15h20v5H2zM12 15v5"/>' },
+  { id: 'coffee-tables', short: { en: 'Coffee Tables', ar: 'طاولات قهوة' }, name: { en: 'Coffee Tables', ar: 'طاولات قهوة' },
+    blurb: { en: 'Centre tables for your living room.', ar: 'طاولات وسط لغرفة المعيشة.' },
+    icon: '<path d="M3 11h18M5 11l-1 7M19 11l1 7M8 15h8"/>' },
+  { id: 'pot-holders', short: { en: 'Pot Holders', ar: 'حوامل زرع' }, name: { en: 'Pot Holders', ar: 'حوامل زرع' },
+    blurb: { en: 'Stands and holders for your plants.', ar: 'حوامل واستاندات لنباتاتك.' },
+    icon: '<path d="M12 3c-3 2-3 5 0 6 3-1 3-4 0-6zM6 12h12l-2 9H8z"/>' },
+  { id: 'shelves', short: { en: 'Shelves', ar: 'أرفف' }, name: { en: 'Shelves', ar: 'أرفف' },
+    blurb: { en: 'Floating and wall shelves in many finishes.', ar: 'أرفف معلقة وحائطية بتشطيبات متعددة.' },
+    icon: '<path d="M3 6h18M3 12h18M3 18h18M5 6v14M19 6v14"/>' },
+  { id: 'console', short: { en: 'Consoles', ar: 'كونسول' }, name: { en: 'Consoles', ar: 'كونسول' },
+    blurb: { en: 'Entrance and hallway console tables.', ar: 'طاولات كونسول للمدخل والممرات.' },
+    icon: '<path d="M3 8h18M5 8v12M19 8v12M5 13h14"/><circle cx="12" cy="10.5" r=".6"/>' },
+  { id: 'artworx', short: { en: 'ArtWORX', ar: 'ArtWORX' }, name: { en: 'ArtWORX', ar: 'ArtWORX' },
+    blurb: { en: 'Wall art and decor pieces, designed by WORX.', ar: 'لوحات وقطع ديكور من تصميم WORX.' },
+    icon: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M7 17l4-5 3 3 2-2 2 4zM9 8.5a1.5 1.5 0 1 0 0 .01"/>' },
+];
+
+// One entry per product. Sections without products show "Coming soon".
+// Photos go in assets/img/products/ (square works best): first = main photo, second = hover photo.
+// price: null shows "Price on request" with an "Ask on WhatsApp" button instead of "Add to cart".
+// oldPrice shows a crossed-out price. badge shows a small label on the photo.
+//
+// Example:
+//   {
+//     id: 'oak-side-table', section: 'side-tables', price: 4500,
+//     images: ['oak-side-table.jpg', 'oak-side-table-2.jpg'],
+//     name: { en: 'Oak Side Table', ar: 'طاولة جانبية خشب بلوط' },
+//     desc: { en: 'Solid oak top with a hidden drawer.', ar: 'سطح خشب بلوط مع درج مخفي.' },
+//     details: { en: ['50 × 50 × 55 cm'], ar: ['٥٠ × ٥٠ × ٥٥ سم'] },
+//   },
+const PRODUCTS = [
+];

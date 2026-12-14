@@ -348,21 +348,3 @@ html[lang="ar"] .chat__chip, html[lang="ar"] .chat__form input { font-family: "C
 .soon__close { position: absolute; top: 10px; inset-inline-end: 14px; background: none; border: 0; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--ink); }
 .soon .eyebrow { justify-content: center; }
 
-/* Shop page */
-.shop-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: .6rem; }
-.shop-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-.shop-chips a { padding: .5rem 1rem; border: 1px solid rgba(212,175,55,.5); border-radius: 999px; color: #fff; text-decoration: none; font-size: .85rem; transition: background .2s, color .2s; }
-.shop-chips a:hover { background: var(--gold); color: var(--ink); }
-.shop-grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-.shop-cat { scroll-margin-top: 100px; padding: 2rem 1.6rem 1.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--cream); text-align: center; display: flex; flex-direction: column; align-items: center; transition: transform .25s, box-shadow .25s; }
-.shop-cat:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.shop-cat__icon { width: 72px; height: 72px; border-radius: 50%; background: var(--ink); color: var(--gold); display: grid; place-items: center; margin-bottom: 1rem; }
-.shop-cat__icon svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.shop-cat h2 { font-size: 1.5rem; margin: .8rem 0 .3rem; }
-.shop-cat p { color: var(--ink-soft); margin: 0 0 1.2rem; flex: 1; }
-.shop-cat__notify { font-size: .85rem; font-weight: 600; color: var(--wood-dark); text-decoration: none; border-bottom: 1px solid currentColor; }
-.shop-back { text-align: center; margin: 3rem 0 0; }
-html[lang="ar"] .shop-cat h2 { font-family: "Cairo", var(--serif); font-weight: 700; }
-.shop-cat__badge { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.shop-banner { display: block; background: #1a140f; }
-.shop-banner img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: cover; }

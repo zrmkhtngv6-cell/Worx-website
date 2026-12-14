@@ -1,0 +1,494 @@
+// WORX Shop. Settings, sections and products live in shop-products.js (STORE, SECTIONS, PRODUCTS)
+
+const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+
+// Text set from script, per page language (shop.html = en, shop-ar.html = ar)
+const STRINGS = {
+  en: {
+    openMenu: 'Open menu', closeMenu: 'Close menu',
+    searchTitle: q => (q ? `Results for “${q}”` : 'All products'),
+    backToWorx: 'Back to WORX', home: 'index.html',
+    slide: (n, total) => `Slide ${n} of ${total}`,
+    products: n => `${n} product${n === 1 ? '' : 's'}`,
+    money: n => `${n.toLocaleString('en-US')} EGP`,
+    hidden: 'xxxx EGP',
+    priceOnRequest: 'Price on request',
+    stepTotal: '<strong>1.</strong> Tap "Send order". We\'ll reply on WhatsApp with your order total.',
+    doneTotal: 'Your order <strong class="js-order-id"></strong> is ready in WhatsApp. Send it, and we\'ll reply with the total to transfer.',
+    comingSoon: 'Coming soon',
+    waSection: name => `Hello WORX, I'm looking for something from ${name}. What do you have?`,
+    addToCart: 'Add to cart',
+    viewDetails: name => `View details: ${name}`,
+    photo: n => `Photo ${n}`,
+    askWhatsApp: 'Ask on WhatsApp',
+    added: name => `${name} added to your cart`,
+    copied: 'Copied',
+    decrease: 'Decrease quantity', increase: 'Increase quantity', remove: 'Remove',
+    deliveryLater: 'Confirmed on WhatsApp',
+    free: 'Free',
+    plusDelivery: ' + delivery',
+    waIntro: 'Hello WORX, I have a question about the shop.',
+    waAsk: name => `Hello WORX, I'm interested in the ${name}. Could you send me the price and details?`,
+    order: {
+      title: id => `New order ${id}`,
+      subtotal: 'Subtotal', delivery: 'Delivery', total: 'Total',
+      name: 'Name', phone: 'Phone', zone: 'Delivery to', area: 'Area', address: 'Address', notes: 'Notes',
+      payment: bank => `Payment: InstaPay transfer to the ${bank} account (screenshot attached)`,
+      paymentAsk: 'Payment: InstaPay (please send me your payment details)',
+      paymentAfter: 'Payment: InstaPay, after you confirm the delivery fee',
+      paymentTotal: 'Payment: InstaPay, after you confirm the total',
+    },
+  },
+  ar: {
+    openMenu: 'فتح القائمة', closeMenu: 'إغلاق القائمة',
+    searchTitle: q => (q ? `نتائج البحث عن «${q}»` : 'كل المنتجات'),
+    backToWorx: 'الرجوع لـ WORX', home: 'ar.html',
+    slide: (n, total) => `الشريحة ${n} من ${total}`,
+    products: n => (n === 2 ? 'منتجان' : n >= 3 && n <= 10 ? `${n} منتجات` : `${n} منتج`),
+    money: n => `${n.toLocaleString('en-US')} ج.م`,
+    hidden: 'xxxx ج.م',
+    priceOnRequest: 'السعر عند الطلب',
+    stepTotal: '<strong>١.</strong> اضغط "أرسل الطلب"، وسنرد عليك على واتساب بإجمالي طلبك.',
+    doneTotal: 'طلبك <strong class="js-order-id"></strong> جاهز في واتساب. أرسله وسنرد عليك بالإجمالي المطلوب تحويله.',
+    comingSoon: 'قريباً',
+    waSection: name => `مرحباً WORX، أبحث عن منتج من قسم ${name}. ماذا لديكم؟`,
+    addToCart: 'أضف إلى السلة',
+    viewDetails: name => `عرض التفاصيل: ${name}`,
+    photo: n => `صورة ${n}`,
+    askWhatsApp: 'اسأل عبر واتساب',
+    added: name => `تمت إضافة ${name} إلى السلة`,
+    copied: 'تم النسخ',
+    decrease: 'تقليل الكمية', increase: 'زيادة الكمية', remove: 'حذف',
+    deliveryLater: 'يُحدد عبر واتساب',
+    free: 'مجاني',
+    plusDelivery: ' + التوصيل',
+    waIntro: 'مرحباً WORX، عندي سؤال عن المتجر.',
+    waAsk: name => `مرحباً WORX، أنا مهتم بـ ${name}. هل يمكنكم إرسال السعر والتفاصيل؟`,
+    order: {
+      title: id => `طلب جديد ${id}`,
+      subtotal: 'المجموع', delivery: 'التوصيل', total: 'الإجمالي',
+      name: 'الاسم', phone: 'الهاتف', zone: 'التوصيل إلى', area: 'المنطقة', address: 'العنوان', notes: 'ملاحظات',
+      payment: bank => `الدفع: تحويل إنستاباي إلى حساب ${bank} (مرفق صورة التحويل)`,
+      paymentAsk: 'الدفع: إنستاباي (برجاء إرسال بيانات الدفع)',
+      paymentAfter: 'الدفع: إنستاباي، بعد تأكيد رسوم التوصيل',
+      paymentTotal: 'الدفع: إنستاباي، بعد تأكيد الإجمالي',
+    },
+  },
+};
+const t = STRINGS[lang];
+const waLink = text => `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(text)}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+// A product's price is shown unless prices are hidden and the product isn't marked showPrice
+const priceShown = p => !STORE.hidePrices || !!p.showPrice;
+const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+const forSale = p => p && typeof p.price === 'number';
+
+// Menu button (small screens): opens the menu under the header
+const catsNav = $('catsNav');
+const navToggle = $('navToggle');
+const setMenu = open => {
+  catsNav.classList.toggle('is-open', open);
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.setAttribute('aria-label', open ? t.closeMenu : t.openMenu);
+};
+navToggle.addEventListener('click', () => setMenu(!catsNav.classList.contains('is-open')));
+catsNav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+// Header shadow on scroll
+const header = document.querySelector('.header');
+const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ---------- Product grid ----------
+const priceHtml = p => {
+  if (!forSale(p)) return `<span class="price price--ask">${t.priceOnRequest}</span>`;
+  if (!priceShown(p)) return `<span class="price">${t.hidden}</span>`;
+  const old = p.oldPrice ? `<s>${t.money(p.oldPrice)}</s> ` : '';
+  return `<span class="price">${old}${t.money(p.price)}</span>`;
+};
+const imgSrc = file => `assets/img/products/${esc(file)}`;
+const actionHtml = p => (forSale(p)
+  ? `<button class="btn btn--dark product__add" data-id="${esc(p.id)}">${t.addToCart}</button>`
+  : `<a class="btn btn--soft" href="${waLink(t.waAsk(p.name[lang]))}" target="_blank" rel="noopener">${t.askWhatsApp}</a>`);
+const cardHtml = p => `
+  <article class="product">
+    <button type="button" class="product__img" data-open="${esc(p.id)}" aria-label="${esc(t.viewDetails(p.name[lang]))}">
+      <img src="${imgSrc(p.images[0])}" alt="" width="400" height="400" loading="lazy">
+      ${p.images[1] ? `<img class="product__img-alt" src="${imgSrc(p.images[1])}" alt="" width="400" height="400" loading="lazy">` : ''}
+      ${p.badge ? `<span class="badge">${esc(p.badge[lang])}</span>` : ''}
+    </button>
+    <h3><button type="button" class="product__name" data-open="${esc(p.id)}">${esc(p.name[lang])}</button></h3>
+    <p>${esc(p.desc[lang])}</p>
+    <div class="product__foot">
+      ${priceHtml(p)}
+      ${actionHtml(p)}
+    </div>
+  </article>`;
+
+// ---------- Shop: section grid and section pages (#shop/<section id>, #search?q=…) ----------
+const sectionById = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
+const inSection = id => PRODUCTS.filter(p => p.section === id);
+const sectionCount = id => { const n = inSection(id).length; return n ? t.products(n) : t.comingSoon; };
+// A section's picture: its photo if it has one, else its line icon
+const iconSvg = s => `<svg viewBox="0 0 24 24" aria-hidden="true">${s.icon}</svg>`;
+const sectionPic = (s, size) => (s.photo
+  ? `<img src="${imgSrc(s.photo)}" alt="" width="${size}" height="${size}" loading="lazy">`
+  : iconSvg(s));
+
+$('sections').innerHTML = SECTIONS.map(s => `
+  <li><a href="#shop/${esc(s.id)}" class="sec-tile">
+    <span class="sec-tile__pic${s.photo ? ' has-photo' : ''}">${sectionPic(s, 400)}${inSection(s.id).length ? '' : `<span class="sec-tile__soon">${t.comingSoon}</span>`}</span>
+    <span class="sec-tile__name">${esc(s.name[lang])}</span>
+    <span class="sec-tile__blurb">${esc(s.blurb[lang])}</span>
+    <span class="sec-tile__count">${sectionCount(s.id)}</span>
+  </a></li>`).join('');
+
+// Menu under the header: every section, then a link back to the main site
+$('catsMenu').insertAdjacentHTML('beforeend', SECTIONS.map(s => `<li><a href="#shop/${esc(s.id)}" data-nav="${esc(s.id)}">${esc((s.short || s.name)[lang])}</a></li>`).join('')
+  + `<li><a href="${t.home}" class="cats__back">${esc(t.backToWorx)}</a></li>`);
+
+// Round category icons under the menu
+$('circles').innerHTML = SECTIONS.map(s => `<li><a href="#shop/${esc(s.id)}" class="circle"><span class="circle__img${s.photo ? ' has-photo' : ''}">${sectionPic(s, 200)}</span><span class="circle__name">${esc((s.short || s.name)[lang])}</span></a></li>`).join('');
+
+// Search: matches words in English and Arabic names, descriptions and section names
+const norm = str => String(str).toLowerCase()
+  .replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/['’]/g, '');
+const searchText = Object.fromEntries(PRODUCTS.map(p => {
+  const sec = sectionById[p.section];
+  return [p.id, norm([p.name.en, p.name.ar, p.desc.en, p.desc.ar, sec && sec.name.en, sec && sec.name.ar].join(' '))];
+}));
+const searchProducts = (q, cat) => {
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  return PRODUCTS.filter(p => (!cat || p.section === cat) && words.every(w => searchText[p.id].includes(w)));
+};
+$('searchCat').insertAdjacentHTML('beforeend', SECTIONS.map(s => `<option value="${esc(s.id)}">${esc(s.name[lang])}</option>`).join(''));
+$('searchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('searchInput').value.trim();
+  const cat = $('searchCat').value;
+  const hash = q ? `#search?q=${encodeURIComponent(q)}${cat ? `&c=${cat}` : ''}` : cat ? `#shop/${cat}` : '#shop';
+  if (location.hash === hash) { if (renderShop()) showShop(); } else location.hash = hash;
+  $('searchInput').blur();
+});
+
+// What the shop shows for the current address
+const currentView = () => {
+  const h = location.hash;
+  if (h.startsWith('#search')) {
+    const params = new URLSearchParams(h.split('?')[1] || '');
+    const q = (params.get('q') || '').trim();
+    const cat = sectionById[params.get('c')] ? params.get('c') : '';
+    $('searchInput').value = q;
+    $('searchCat').value = cat;
+    return { id: 'search', name: t.searchTitle(q), items: searchProducts(q, cat), search: true };
+  }
+  const m = h.match(/^#shop\/([\w-]+)/);
+  const s = m && sectionById[m[1]];
+  return s ? { id: s.id, name: s.name[lang], section: s, items: inSection(s.id) } : null;
+};
+const renderShop = () => {
+  const v = currentView();
+  $('shopHome').hidden = !!v;
+  $('shopSection').hidden = !v;
+  document.querySelectorAll('[data-nav]').forEach(l => l.classList.toggle('is-active', l.dataset.nav === (v ? v.id : location.hash === '#shop' ? 'home' : '')));
+  if (!v) return false;
+  $('secIcon').hidden = !v.section;
+  if (v.section) $('secIcon').innerHTML = sectionPic(v.section, 200);
+  $('secName').textContent = v.name;
+  $('productCount').textContent = v.items.length ? t.products(v.items.length) : v.search ? t.products(0) : t.comingSoon;
+  $('products').innerHTML = v.items.map(cardHtml).join('');
+  $('secEmpty').hidden = v.items.length > 0;
+  $('secSoon').hidden = !!v.search;
+  $('noResults').hidden = !v.search;
+  $('secAsk').href = waLink(v.search ? t.waIntro : t.waSection(v.name));
+  return true;
+};
+const showShop = () => {
+  $('shop').scrollIntoView();
+  $('secName').focus({ preventScroll: true });
+};
+window.addEventListener('hashchange', () => { if (renderShop()) showShop(); });
+// Opening a shared section link (…#shop/shelves) goes straight to that section
+if (renderShop()) requestAnimationFrame(() => $('shop').scrollIntoView());
+
+// ---------- Banner slider (arrows and dots appear once there is more than one slide) ----------
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const box = $('slider');
+  if (slides.length < 2) { box.classList.add('is-single'); return; }
+  let cur = 0;
+  let timer = null;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px)').matches;
+  $('slideDots').innerHTML = slides.map((_, i) => `<button type="button" aria-label="${esc(t.slide(i + 1, slides.length))}"></button>`).join('');
+  const dots = [...$('slideDots').children];
+  const go = i => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((sl, j) => {
+      sl.classList.toggle('is-active', j === cur);
+      sl.setAttribute('aria-hidden', j !== cur);
+      [sl, ...sl.querySelectorAll('a')].filter(el => el.matches('a')).forEach(a => { a.tabIndex = j === cur ? 0 : -1; });
+    });
+    dots.forEach((d, j) => d.setAttribute('aria-current', j === cur));
+  };
+  const start = () => { if (!reduce) { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); } };
+  const stop = () => clearInterval(timer);
+  $('slidePrev').addEventListener('click', () => { go(cur - 1); start(); });
+  $('slideNext').addEventListener('click', () => { go(cur + 1); start(); });
+  dots.forEach((d, j) => d.addEventListener('click', () => { go(j); start(); }));
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', start);
+  box.addEventListener('focusin', stop);
+  box.addEventListener('focusout', start);
+  let x0 = null;
+  box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) < 40) return;
+    const forward = lang === 'ar' ? dx > 0 : dx < 0;
+    go(cur + (forward ? 1 : -1));
+    start();
+  });
+  go(0);
+  start();
+})();
+
+// ---------- Product details window ----------
+const modal = $('productModal');
+let modalReturn = null;
+const showPhoto = (p, i) => {
+  $('pmImg').src = imgSrc(p.images[i]);
+  $('pmThumbs').querySelectorAll('button').forEach((b, j) => b.classList.toggle('is-active', j === i));
+};
+const openProduct = id => {
+  const p = byId[id];
+  modalReturn = document.activeElement;
+  $('pmCat').textContent = sectionById[p.section].name[lang];
+  $('pmName').textContent = p.name[lang];
+  $('pmPrice').innerHTML = priceHtml(p);
+  $('pmLong').textContent = (p.long || p.desc)[lang];
+  $('pmDetails').innerHTML = p.details ? p.details[lang].map(d => `<li>${esc(d)}</li>`).join('') : '';
+  $('pmDetails').hidden = !p.details;
+  $('pmAction').innerHTML = actionHtml(p).replace('product__add', 'product__add product__add--modal');
+  $('pmThumbs').innerHTML = p.images.length > 1
+    ? p.images.map((f, i) => `<button type="button" data-photo="${i}" aria-label="${t.photo(i + 1)}"><img src="${imgSrc(f)}" alt="" width="72" height="72"></button>`).join('')
+    : '';
+  $('pmThumbs').onclick = e => { const b = e.target.closest('[data-photo]'); if (b) showPhoto(p, Number(b.dataset.photo)); };
+  showPhoto(p, 0);
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  modal.querySelector('.modal__close').focus();
+};
+const closeProduct = () => {
+  modal.hidden = true;
+  document.body.style.overflow = '';
+  if (modalReturn) modalReturn.focus();
+};
+$('products').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openProduct(b.dataset.open); });
+modal.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', closeProduct));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeProduct(); });
+
+// ---------- Cart (kept in this browser between visits) ----------
+const CART_KEY = 'worx-shop-cart';
+let cart = {};
+let sentPayMode = null;
+try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch { cart = {}; }
+// Drop anything that is no longer for sale
+Object.keys(cart).forEach(id => { if (!forSale(byId[id]) || !(cart[id] > 0)) delete cart[id]; });
+
+const saveCart = () => {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* private mode: cart lasts until the page closes */ }
+  renderCart();
+};
+const cartLines = () => Object.entries(cart).map(([id, qty]) => ({ key: id, p: byId[id], qty }));
+const subtotal = () => cartLines().reduce((sum, l) => sum + l.p.price * l.qty, 0);
+// Delivery depends on the zone picked at checkout (Cairo until they choose)
+const deliveryFee = () => ($('zone').value === 'outside' ? STORE.deliveryOutsideCairo : STORE.deliveryCairo);
+const deliveryKnown = () => typeof deliveryFee() === 'number';
+const deliveryText = () => (!deliveryKnown() ? t.deliveryLater : deliveryFee() === 0 ? t.free : t.money(deliveryFee()));
+const total = () => subtotal() + (deliveryKnown() ? deliveryFee() : 0);
+const pricesKnown = () => cartLines().every(l => priceShown(l.p));
+const sumText = n => (pricesKnown() ? t.money(n) : t.hidden);
+const totalText = () => (pricesKnown() ? t.money(total()) + (deliveryKnown() ? '' : t.plusDelivery) : t.hidden);
+// With prices hidden (or delivery unknown) customers send the order first and pay once we confirm the total
+const payLater = () => !pricesKnown() || !deliveryKnown();
+
+const drawer = $('cart');
+const views = { cart: $('cartView'), checkout: $('checkoutForm'), done: $('orderDone') };
+const showView = name => {
+  Object.entries(views).forEach(([k, el]) => { el.hidden = k !== name; });
+  $('toCheckout').hidden = name !== 'cart';
+  $('cartFoot').hidden = name === 'done' || !cartLines().length;
+  if (name !== 'done') renderCart();
+};
+
+const laterStep = document.querySelector('.pay [data-pay="later"]');
+const laterDone = document.querySelector('.done [data-pay="later"]');
+const laterText = { step: laterStep.innerHTML, done: laterDone.innerHTML };
+
+function renderCart() {
+  const lines = cartLines();
+  const count = lines.reduce((n, l) => n + l.qty, 0);
+  $('cartCount').textContent = count;
+  $('cartCount').hidden = !count;
+  $('cartEmpty').hidden = !!lines.length;
+  $('cartItems').innerHTML = lines.map(({ key, p, qty }) => `
+    <li class="cart__item">
+      <img src="${imgSrc(p.images[0])}" alt="" width="72" height="72">
+      <div>
+        <p class="cart__name">${esc(p.name[lang])}</p>
+        <p class="cart__price">${priceShown(p) ? t.money(p.price) : t.hidden}</p>
+        <div class="qty">
+          <button type="button" data-qty="${esc(key)}" data-step="-1" aria-label="${t.decrease}">−</button>
+          <span>${qty}</span>
+          <button type="button" data-qty="${esc(key)}" data-step="1" aria-label="${t.increase}">+</button>
+        </div>
+      </div>
+      <button type="button" class="cart__remove" data-remove="${esc(key)}" aria-label="${t.remove}">×</button>
+    </li>`).join('');
+  $('subtotal').textContent = sumText(subtotal());
+  $('delivery').textContent = deliveryText();
+  document.querySelectorAll('.js-total').forEach(el => { el.textContent = totalText(); });
+  laterStep.innerHTML = pricesKnown() ? laterText.step : t.stepTotal;
+  // After an order is sent the cart is empty, so the thank-you note keeps the sent order's mode
+  const payMode = sentPayMode || (payLater() ? 'later' : 'now');
+  document.querySelectorAll('[data-pay]').forEach(el => { el.hidden = el.dataset.pay !== payMode; });
+  // Emptied the cart while checking out: go back to the (empty) cart
+  if (!lines.length && !views.checkout.hidden) showView('cart');
+  else if (views.done.hidden) $('cartFoot').hidden = !lines.length;
+}
+
+let lastFocus = null;
+const openCart = () => {
+  sentPayMode = null;
+  lastFocus = document.activeElement;
+  showView('cart');
+  drawer.hidden = false;
+  document.body.style.overflow = 'hidden';
+  drawer.querySelector('.drawer__close').focus();
+};
+const closeCart = () => {
+  drawer.hidden = true;
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+};
+$('cartOpen').addEventListener('click', openCart);
+drawer.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeCart));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeCart(); });
+
+let toastTimer;
+const toast = msg => {
+  const el = $('toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2500);
+};
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.product__add');
+  if (!btn) return;
+  const p = byId[btn.dataset.id];
+  cart[p.id] = (cart[p.id] || 0) + 1;
+  saveCart();
+  if (!modal.hidden) closeProduct();
+  toast(t.added(p.name[lang]));
+});
+
+$('cartItems').addEventListener('click', e => {
+  const q = e.target.closest('[data-qty]');
+  const r = e.target.closest('[data-remove]');
+  if (q) {
+    const id = q.dataset.qty;
+    cart[id] = (cart[id] || 0) + Number(q.dataset.step);
+    if (cart[id] <= 0) delete cart[id];
+  } else if (r) {
+    delete cart[r.dataset.remove];
+  } else return;
+  saveCart();
+});
+
+// ---------- Checkout ----------
+if (STORE.accountNumber) {
+  $('payBank').textContent = STORE.bank;
+  $('payName').textContent = STORE.accountName;
+  $('payNumber').textContent = STORE.accountNumber;
+  $('payMissing').hidden = true;
+} else {
+  $('payAccount').hidden = true;
+}
+if (STORE.instapayLink) {
+  $('payLink').href = STORE.instapayLink;
+  $('payLink').hidden = false;
+}
+$('copyNumber').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(STORE.accountNumber); toast(t.copied); } catch { /* clipboard not allowed: number is still visible */ }
+});
+
+$('toCheckout').addEventListener('click', () => {
+  showView('checkout');
+  views.checkout.querySelector('input').focus();
+});
+$('backToCart').addEventListener('click', () => showView('cart'));
+$('zone').addEventListener('change', renderCart);
+
+views.checkout.addEventListener('submit', e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  const o = t.order;
+  const id = 'WX-' + Date.now().toString(36).slice(-5).toUpperCase();
+  const lines = [
+    o.title(id),
+    '',
+    ...cartLines().map(({ p, qty }) => `${qty} × ${p.name[lang]} — ${priceShown(p) ? t.money(p.price * qty) : t.hidden}`),
+    '',
+    `${o.subtotal}: ${sumText(subtotal())}`,
+    `${o.delivery}: ${deliveryText()}`,
+    `${o.total}: ${totalText()}`,
+    '',
+    `${o.name}: ${data.get('name')}`,
+    `${o.phone}: ${data.get('phone')}`,
+    `${o.zone}: ${$('zone').selectedOptions[0].text}`,
+    `${o.area}: ${data.get('area')}`,
+    `${o.address}: ${data.get('address')}`,
+    data.get('notes') ? `${o.notes}: ${data.get('notes')}` : null,
+    '',
+    !pricesKnown() ? o.paymentTotal : !deliveryKnown() ? o.paymentAfter : STORE.accountNumber ? o.payment(STORE.bank) : o.paymentAsk,
+  ].filter(l => l !== null);
+  const link = waLink(lines.join('\n'));
+  window.open(link, '_blank', 'noopener');
+  sentPayMode = payLater() ? 'later' : 'now';
+  laterDone.innerHTML = pricesKnown() ? laterText.done : t.doneTotal;
+  document.querySelectorAll('.js-order-id').forEach(el => { el.textContent = id; });
+  $('orderResend').href = link;
+  cart = {};
+  saveCart();
+  e.target.reset();
+  showView('done');
+});
+renderCart();
+
+// ---------- Rest of the page ----------
+
+// Fade blocks in as they scroll into view
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.sections li, .section__head').forEach(el => {
+  el.classList.add('reveal');
+  revealObserver.observe(el);
+});
+
+// WhatsApp buttons open a chat with a first message ready
+document.querySelector('.fab').href = waLink(t.waIntro);
+$('contactWa').href = waLink(t.waIntro);
+
+$('year').textContent = new Date().getFullYear();
