@@ -60,8 +60,8 @@
     </nav>
 
     <!-- MOVING STRIP -->
-    <div class="marquee" aria-label="مصنوع في مصنع WORX · اطلب عبر واتساب · ادفع بسهولة بإنستاباي · زورنا في معرضنا ببارك مول">
-      <div class="marquee__track" aria-hidden="true"><span>مصنوع في مصنع WORX</span><i aria-hidden="true">✦</i><span>اطلب عبر واتساب</span><i aria-hidden="true">✦</i><span>ادفع بسهولة بإنستاباي</span><i aria-hidden="true">✦</i><span>زورنا في معرضنا ببارك مول</span><i aria-hidden="true">✦</i><span>مصنوع في مصنع WORX</span><i aria-hidden="true">✦</i><span>اطلب عبر واتساب</span><i aria-hidden="true">✦</i><span>ادفع بسهولة بإنستاباي</span><i aria-hidden="true">✦</i><span>زورنا في معرضنا ببارك مول</span><i aria-hidden="true">✦</i></div>
+    <div class="marquee" aria-label="مصنوع في مصنع WORX · اطلب عبر واتساب · ادفع بالكارت أو بإنستاباي · زورنا في معرضنا ببارك مول">
+      <div class="marquee__track" aria-hidden="true"><span>مصنوع في مصنع WORX</span><i aria-hidden="true">✦</i><span>اطلب عبر واتساب</span><i aria-hidden="true">✦</i><span>ادفع بالكارت أو بإنستاباي</span><i aria-hidden="true">✦</i><span>زورنا في معرضنا ببارك مول</span><i aria-hidden="true">✦</i><span>مصنوع في مصنع WORX</span><i aria-hidden="true">✦</i><span>اطلب عبر واتساب</span><i aria-hidden="true">✦</i><span>ادفع بالكارت أو بإنستاباي</span><i aria-hidden="true">✦</i><span>زورنا في معرضنا ببارك مول</span><i aria-hidden="true">✦</i></div>
     </div>
 
     <!-- BANNER -->
@@ -118,7 +118,7 @@
         <div class="faq">
           <details><summary>إزاي أطلب منتج؟</summary><p>أضف المنتجات إلى السلة واضغط "إتمام الطلب". اكتب بيانات التوصيل ثم اضغط "أرسل الطلب". طلبك هيفتح في واتساب جاهز للإرسال، وهنأكده معاك هناك.</p></details>
           <details><summary>التوصيل بكام؟</summary><p>حسب المنتج ومنطقتك. ابعت طلبك وهنأكدلك رسوم التوصيل على واتساب قبل الدفع.</p></details>
-          <details><summary>إزاي أدفع؟</summary><p>بنقبل التحويل بإنستاباي على حسابنا في EBank، وبيظهر وقت إتمام الطلب. هنأكد إجمالي طلبك على واتساب الأول، وبعدين تحوّل وتبعتلنا صورة التحويل.</p></details>
+          <details><summary>إزاي أدفع؟</summary><p>بالكارت (فيزا أو ماستركارد أو ميزة) أو بإنستاباي، وبتختار وقت إتمام الطلب. للدفع بالكارت، هنبعتلك رابط دفع آمن من Geidea على واتساب بعد ما نأكد إجمالي طلبك. ولإنستاباي، بتحوّل على حسابنا في EBank اللي بيظهر وقت إتمام الطلب وتبعتلنا صورة التحويل.</p></details>
           <details><summary>ممكن أشوف المنتجات قبل الشراء؟</summary><p>أكيد. أهلاً بيك في معرضنا في بارك مول، القاهرة الجديدة. ابعتلنا الأول عشان تتأكد من المعروض.</p></details>
           <details><summary>ممكن تعملوا قطعة بمقاس أو تشطيب مختلف؟</summary><p>غالباً أيوه. كل حاجة بتتصنع في مصنعنا، فقولنا محتاج إيه وهنقولك الممكن.</p></details>
         </div>
@@ -187,7 +187,20 @@
           <label>العنوان<textarea name="address" rows="2" autocomplete="street-address" required></textarea></label>
           <label>ملاحظات (اختياري)<input name="notes"></label>
 
-          <div class="pay">
+          <fieldset class="method">
+            <legend>طريقة الدفع</legend>
+            <label class="method__opt"><input type="radio" name="method" value="card" checked><span><strong>بالكارت</strong><small>فيزا أو ماستركارد أو ميزة، عن طريق رابط دفع آمن من Geidea</small></span></label>
+            <label class="method__opt"><input type="radio" name="method" value="instapay"><span><strong>إنستاباي</strong><small>تحويل بنكي على حسابنا في EBank</small></span></label>
+          </fieldset>
+
+          <div class="pay" id="payCard">
+            <h3>الدفع بالكارت</h3>
+            <p><strong>١.</strong> اضغط "أرسل الطلب"، وهنأكد طلبك ورسوم التوصيل على واتساب.</p>
+            <p><strong>٢.</strong> هنبعتلك رابط دفع آمن من Geidea بالإجمالي.</p>
+            <p><strong>٣.</strong> افتح الرابط وادفع بالكارت. بس كده.</p>
+          </div>
+
+          <div class="pay" id="payInsta">
             <h3>الدفع بإنستاباي</h3>
             <p data-pay="now"><strong>١.</strong> افتح إنستاباي وحوّل <strong class="js-total"></strong> إلى هذا الحساب البنكي:</p>
             <p data-pay="later"><strong>١.</strong> اضغط "أرسل الطلب"، وسنرد عليك على واتساب برسوم التوصيل لمنطقتك.</p>
@@ -210,6 +223,7 @@
           <h3>شكراً لك!</h3>
           <p data-pay="now">طلبك <strong class="js-order-id"></strong> جاهز في واتساب. أرسل الرسالة مع صورة تحويل إنستاباي وسنؤكد طلبك والتوصيل.</p>
           <p data-pay="later">طلبك <strong class="js-order-id"></strong> جاهز في واتساب. أرسله وسنرد عليك برسوم التوصيل والإجمالي المطلوب تحويله.</p>
+          <p id="doneCard" hidden>طلبك <strong class="js-order-id"></strong> جاهز في واتساب. أرسله وسنرد عليك برابط دفع آمن بالكارت بالإجمالي.</p>
           <a class="btn btn--line-dark btn--block" id="orderResend" target="_blank" rel="noopener">واتساب لم يفتح؟ اضغط هنا</a>
         </div>
       </div>

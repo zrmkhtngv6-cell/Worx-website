@@ -37,6 +37,7 @@ const STRINGS = {
       paymentAsk: 'Payment: InstaPay (please send me your payment details)',
       paymentAfter: 'Payment: InstaPay, after you confirm the delivery fee',
       paymentTotal: 'Payment: InstaPay, after you confirm the total',
+      paymentCard: 'Payment: Card (please send me a Geidea payment link)',
     },
   },
   ar: {
@@ -72,6 +73,7 @@ const STRINGS = {
       paymentAsk: 'الدفع: إنستاباي (برجاء إرسال بيانات الدفع)',
       paymentAfter: 'الدفع: إنستاباي، بعد تأكيد رسوم التوصيل',
       paymentTotal: 'الدفع: إنستاباي، بعد تأكيد الإجمالي',
+      paymentCard: 'الدفع: بالكارت (برجاء إرسال رابط دفع Geidea)',
     },
   },
 };
@@ -295,6 +297,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hid
 const CART_KEY = 'worx-shop-cart';
 let cart = {};
 let sentPayMode = null;
+let sentCard = false;
+// Payment method picked at checkout: 'card' (Geidea payment link sent on WhatsApp) or 'instapay'
+const payByCard = () => (views.checkout.querySelector('[name="method"]:checked') || {}).value === 'card';
 try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch { cart = {}; }
 // Drop anything that is no longer for sale
 Object.keys(cart).forEach(id => { if (!forSale(byId[id]) || !(cart[id] > 0)) delete cart[id]; });
@@ -356,6 +361,11 @@ function renderCart() {
   // After an order is sent the cart is empty, so the thank-you note keeps the sent order's mode
   const payMode = sentPayMode || (payLater() ? 'later' : 'now');
   document.querySelectorAll('[data-pay]').forEach(el => { el.hidden = el.dataset.pay !== payMode; });
+  // Card: show the card steps instead of the InstaPay ones; the thank-you note follows the sent order's method
+  $('payCard').hidden = !payByCard();
+  $('payInsta').hidden = payByCard();
+  $('doneCard').hidden = !sentCard;
+  if (sentCard) views.done.querySelectorAll('[data-pay]').forEach(el => { el.hidden = true; });
   // Emptied the cart while checking out: go back to the (empty) cart
   if (!lines.length && !views.checkout.hidden) showView('cart');
   else if (views.done.hidden) $('cartFoot').hidden = !lines.length;
@@ -364,6 +374,7 @@ function renderCart() {
 let lastFocus = null;
 const openCart = () => {
   sentPayMode = null;
+  sentCard = false;
   lastFocus = document.activeElement;
   showView('cart');
   drawer.hidden = false;
@@ -434,6 +445,7 @@ $('toCheckout').addEventListener('click', () => {
 });
 $('backToCart').addEventListener('click', () => showView('cart'));
 $('zone').addEventListener('change', renderCart);
+views.checkout.addEventListener('change', e => { if (e.target.name === 'method') renderCart(); });
 
 views.checkout.addEventListener('submit', e => {
   e.preventDefault();
@@ -456,11 +468,12 @@ views.checkout.addEventListener('submit', e => {
     `${o.address}: ${data.get('address')}`,
     data.get('notes') ? `${o.notes}: ${data.get('notes')}` : null,
     '',
-    !pricesKnown() ? o.paymentTotal : !deliveryKnown() ? o.paymentAfter : STORE.accountNumber ? o.payment(STORE.bank) : o.paymentAsk,
+    payByCard() ? o.paymentCard : !pricesKnown() ? o.paymentTotal : !deliveryKnown() ? o.paymentAfter : STORE.accountNumber ? o.payment(STORE.bank) : o.paymentAsk,
   ].filter(l => l !== null);
   const link = waLink(lines.join('\n'));
   window.open(link, '_blank', 'noopener');
   sentPayMode = payLater() ? 'later' : 'now';
+  sentCard = payByCard();
   laterDone.innerHTML = pricesKnown() ? laterText.done : t.doneTotal;
   document.querySelectorAll('.js-order-id').forEach(el => { el.textContent = id; });
   $('orderResend').href = link;

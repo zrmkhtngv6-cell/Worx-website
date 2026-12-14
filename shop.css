@@ -355,3 +355,13 @@ h3 { font-size: 1.3rem; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Payment method choice at checkout */
+.method { border: 0; margin: .4rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.method legend { padding: 0; margin-bottom: .5rem; font: 500 1.3rem var(--serif); }
+[lang="ar"] .method legend { font: 700 1.2rem "Cairo", sans-serif; }
+.checkout .method__opt { display: flex; align-items: flex-start; gap: .7rem; padding: .8rem .9rem; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 400; transition: border-color .2s, background .2s; }
+.checkout .method__opt input { width: auto; margin: .25rem 0 0; accent-color: var(--ink); }
+.method__opt span { display: grid; gap: .1rem; }
+.method__opt small { color: var(--ink-soft); font-size: .85rem; }
+.checkout .method__opt:has(input:checked) { border-color: var(--gold); background: #fffaf0; }
