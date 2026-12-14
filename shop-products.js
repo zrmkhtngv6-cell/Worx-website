@@ -19,7 +19,7 @@ const STORE = {
   deliveryCairo: 0,
   deliveryOutsideCairo: null,
   // Card payments: the address of the WORX payments Worker (see payments/README.md). Empty = card payment off.
-  paymentsUrl: '',
+  paymentsUrl: 'https://worx-payment.worx-eg.workers.dev',
 };
 
 // Shop sections, in the order they appear.
