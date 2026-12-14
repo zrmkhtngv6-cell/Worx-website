@@ -42,6 +42,7 @@ TEXT = {
         wa='Hello WORX, please let me know when the shop opens. I am interested in: ',
         open_menu='Open menu', copyright='WORX I Kitchen &amp; Dressing — All rights reserved.',
         topbar='Call for a free quote today', topbar_short='Free quote',
+        banner_alt='WORX — Crafted for beautiful moments, made for you. Modern designs, premium quality, timeless comfort.',
     ),
     'ar': dict(
         lang='ar', dir='rtl', other='shop.html', other_label='English', other_lang='en', home='ar.html',
@@ -52,6 +53,7 @@ TEXT = {
         wa='مرحباً WORX، من فضلكم بلّغوني لما المتجر يفتح. أنا مهتم بـ: ',
         open_menu='فتح القائمة', copyright='WORX للمطابخ وغرف الملابس — جميع الحقوق محفوظة.',
         topbar='اتصل الآن لعرض سعر مجاني', topbar_short='عرض سعر مجاني',
+        banner_alt='WORX — مصمَّم للحظات جميلة، مصنوع لك. تصميمات عصرية، جودة عالية، وراحة تدوم.',
     ),
 }
 
@@ -117,7 +119,11 @@ def page(code):
   </header>
 
   <main>
-    <section class="section section--dark shop-hero">
+    <a class="shop-banner" href="#shop-cats">
+      <img src="assets/img/shop-banner.jpg" srcset="assets/img/shop-banner-sm.jpg 1000w, assets/img/shop-banner.jpg 2000w" sizes="100vw" width="2000" height="1000" alt="{t['banner_alt']}" fetchpriority="high">
+    </a>
+
+    <section class="section section--dark shop-hero" id="shop-cats">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow eyebrow--light">{t['eyebrow']}</p>

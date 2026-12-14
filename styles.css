@@ -364,3 +364,5 @@ html[lang="ar"] .chat__chip, html[lang="ar"] .chat__form input { font-family: "C
 .shop-back { text-align: center; margin: 3rem 0 0; }
 html[lang="ar"] .shop-cat h2 { font-family: "Cairo", var(--serif); font-weight: 700; }
 .shop-cat__badge { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.shop-banner { display: block; background: #1a140f; }
+.shop-banner img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: cover; }
