@@ -44,7 +44,7 @@ const SECTIONS = [
   { id: 'pot-holders', short: { en: 'Pot Holders', ar: 'حوامل زرع' }, name: { en: 'Pot Holders', ar: 'حوامل زرع' },
     blurb: { en: 'Stands and holders for your plants.', ar: 'حوامل واستاندات لنباتاتك.' },
     icon: '<path d="M12 3c-3 2-3 5 0 6 3-1 3-4 0-6zM6 12h12l-2 9H8z"/>' },
-  { id: 'shelves', photo: 'red-wall-shelf.jpg', short: { en: 'Shelves', ar: 'أرفف' }, name: { en: 'Shelves', ar: 'أرفف' },
+  { id: 'shelves', photo: 'wooden-ladder-shelf.jpg', short: { en: 'Shelves', ar: 'أرفف' }, name: { en: 'Shelves', ar: 'أرفف' },
     blurb: { en: 'Floating and wall shelves in many finishes.', ar: 'أرفف معلقة وحائطية بتشطيبات متعددة.' },
     icon: '<path d="M3 6h18M3 12h18M3 18h18M5 6v14M19 6v14"/>' },
   { id: 'console', photo: 'checkerboard-console-2.jpg', short: { en: 'Consoles', ar: 'كونسول' }, name: { en: 'Consoles', ar: 'كونسول' },
@@ -121,12 +121,6 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["waterfall-console.jpg", "waterfall-console-2.jpg", "waterfall-console-3.jpg"],
     "name": { "en": "Waterfall Wood Console", "ar": "كونسول خشب ووترفول" },
     "desc": { "en": "A simple, chunky wooden console where the top flows down into wide side panels.", "ar": "كونسول خشب بسيط وتقيل، السطح بينزل على جنبين عريضين." }
-  },
-  {
-    "id": "red-wall-shelf", "section": "shelves", "price": null,
-    "images": ["red-wall-shelf.jpg", "red-wall-shelf-2.jpg", "red-wall-shelf-3.jpg"],
-    "name": { "en": "Red Wall Shelf", "ar": "رف حائط أحمر" },
-    "desc": { "en": "A tall, slim wall shelf with an open frame and five shelves. Shown here as a pair.", "ar": "رف حائط طويل ورفيع بإطار مفتوح وخمس رفوف. معروض هنا كزوج." }
   },
   {
     "id": "wooden-ladder-shelf", "section": "shelves", "price": null,
