@@ -111,6 +111,18 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "desc": { "en": "A one-door cabinet with a mixed-wood marquetry front, on a solid wood stand.", "ar": "دولاب بضلفة واحدة بواجهة ماركتري من أنواع خشب مختلفة، على حامل خشب طبيعي." }
   },
   {
+    "id": "fluted-walnut-console", "section": "console", "price": null,
+    "images": ["fluted-walnut-console.jpg", "fluted-walnut-console-2.jpg", "fluted-walnut-console-3.jpg"],
+    "name": { "en": "Fluted Walnut Console", "ar": "كونسول جوز مضلع" },
+    "desc": { "en": "A walnut console with a fluted front band and an open shelf below.", "ar": "كونسول خشب جوز بواجهة مضلعة من فوق ورف مفتوح من تحت." }
+  },
+  {
+    "id": "waterfall-console", "section": "console", "price": null,
+    "images": ["waterfall-console.jpg", "waterfall-console-2.jpg", "waterfall-console-3.jpg"],
+    "name": { "en": "Waterfall Wood Console", "ar": "كونسول خشب ووترفول" },
+    "desc": { "en": "A simple, chunky wooden console where the top flows down into wide side panels.", "ar": "كونسول خشب بسيط وتقيل، السطح بينزل على جنبين عريضين." }
+  },
+  {
     "id": "red-wall-shelf", "section": "shelves", "price": null,
     "images": ["red-wall-shelf.jpg", "red-wall-shelf-2.jpg", "red-wall-shelf-3.jpg"],
     "name": { "en": "Red Wall Shelf", "ar": "رف حائط أحمر" },
