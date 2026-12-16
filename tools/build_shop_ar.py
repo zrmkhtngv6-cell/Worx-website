@@ -76,6 +76,24 @@ PAIRS = [
      '<p id="noResults" hidden>لا توجد منتجات تطابق بحثك. جرّب كلمة أخرى، أو اسألنا على واتساب وهنساعدك تلاقيه.</p>'),
     ('target="_blank" rel="noopener">Ask on WhatsApp</a>', 'target="_blank" rel="noopener">اسأل عبر واتساب</a>'),
 
+    # Kitchens: free quote
+    ('<h3>Get your free quote</h3>', '<h3>اطلب عرض سعر مجاني</h3>'),
+    ("<p>Tell us about your kitchen and we'll get back to you on WhatsApp with a free quote. Every kitchen is designed for your space and made in our own factory.</p>",
+     '<p>احكيلنا عن مطبخك وهنرد عليك على واتساب بعرض سعر مجاني. كل مطبخ بيتصمم على مساحتك وبيتصنع في مصنعنا.</p>'),
+    ('<li>Made in our factory</li>', '<li>تصنيع في مصنعنا</li>'),
+    ('<li>10-year warranty</li>', '<li>ضمان ١٠ سنوات</li>'),
+    ('<li>Professional installation</li>', '<li>تركيب احترافي</li>'),
+    ('<a href="about.html#work" class="btn btn--line-dark">See our kitchens</a>', '<a href="about-ar.html#work" class="btn btn--line-dark">شوف مطابخنا</a>'),
+    ('<label>Address<input name="address" autocomplete="street-address" placeholder="Street, city"></label>', '<label>العنوان<input name="address" autocomplete="street-address" placeholder="الشارع، المدينة"></label>'),
+    ('<label>Message<textarea name="message" rows="4" placeholder="Tell us about your kitchen"></textarea></label>', '<label>الرسالة<textarea name="message" rows="4" placeholder="احكيلنا عن مطبخك"></textarea></label>'),
+    ('>Get your quote on WhatsApp</button>', '>اطلب عرض السعر على واتساب</button>'),
+    ('<p class="quote-form__note">Opens WhatsApp with your message ready to send to 01117776327.</p>', '<p class="quote-form__note">هيفتح واتساب ورسالتك جاهزة للإرسال إلى 01117776327.</p>'),
+
+    # WORX Kids
+    ("<p>Wooden toys, kids' furniture, kids' rooms and play areas by WORX. Our WORX Kids store is opening soon.</p>",
+     '<p>ألعاب خشبية وأثاث وغرف أطفال وأماكن لعب من WORX. متجر WORX Kids هيفتح قريباً.</p>'),
+    ('id="kidsGo" target="_blank" rel="noopener">Ask on WhatsApp</a>', 'id="kidsGo" target="_blank" rel="noopener">اسأل عبر واتساب</a>'),
+
     # FAQ
     ('<p class="eyebrow">FAQ</p>', '<p class="eyebrow">أسئلة شائعة</p>'),
     ('<h2>Ordering from the shop</h2>', '<h2>الطلب من المتجر</h2>'),

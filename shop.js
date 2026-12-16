@@ -16,6 +16,10 @@ const STRINGS = {
     stepTotal: '<strong>1.</strong> Tap "Send order". We\'ll reply on WhatsApp with your order total.',
     doneTotal: 'Your order <strong class="js-order-id"></strong> is ready in WhatsApp. Send it, and we\'ll reply with the total to transfer.',
     comingSoon: 'Coming soon',
+    freeQuote: 'Get your free quote',
+    visitKids: 'Visit WORX Kids',
+    waQuote: 'Hello WORX, I would like a free quote for a kitchen.', waName: 'Name', waPhone: 'Phone', waAddress: 'Address', waMessage: 'Message',
+    waKids: "Hello WORX, I'm interested in WORX Kids. What do you have?",
     waSection: name => `Hello WORX, I'm looking for something from ${name}. What do you have?`,
     addToCart: 'Add to cart',
     viewDetails: name => `View details: ${name}`,
@@ -57,6 +61,10 @@ const STRINGS = {
     stepTotal: '<strong>١.</strong> اضغط "أرسل الطلب"، وسنرد عليك على واتساب بإجمالي طلبك.',
     doneTotal: 'طلبك <strong class="js-order-id"></strong> جاهز في واتساب. أرسله وسنرد عليك بالإجمالي المطلوب تحويله.',
     comingSoon: 'قريباً',
+    freeQuote: 'اطلب عرض سعر مجاني',
+    visitKids: 'زور WORX Kids',
+    waQuote: 'مرحباً WORX، أود الحصول على عرض سعر مجاني لمطبخ.', waName: 'الاسم', waPhone: 'الهاتف', waAddress: 'العنوان', waMessage: 'الرسالة',
+    waKids: 'مرحباً WORX، أنا مهتم بـ WORX Kids. ماذا لديكم؟',
     waSection: name => `مرحباً WORX، أبحث عن منتج من قسم ${name}. ماذا لديكم؟`,
     addToCart: 'أضف إلى السلة',
     viewDetails: name => `عرض التفاصيل: ${name}`,
@@ -142,27 +150,39 @@ const cardHtml = p => `
 // ---------- Shop: section grid and section pages (#shop/<section id>, #search?q=…) ----------
 const sectionById = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
 const inSection = id => PRODUCTS.filter(p => p.section === id);
-const sectionCount = id => { const n = inSection(id).length; return n ? t.products(n) : t.comingSoon; };
+// Special sections: kind 'quote' (free-quote form) and kind 'kids' (WORX Kids, linked once its site is live)
+const productSections = SECTIONS.filter(s => !s.kind);
+const kidsLink = s => s.kind === 'kids' && s.link;
+const sectionCount = id => {
+  const s = sectionById[id];
+  if (s.kind === 'quote') return t.freeQuote;
+  if (kidsLink(s)) return t.visitKids;
+  const n = inSection(id).length;
+  return n ? t.products(n) : t.comingSoon;
+};
+const sectionHref = s => (kidsLink(s) ? `${esc(s.link)}" target="_blank" rel="noopener` : `#shop/${esc(s.id)}`);
+const showSoon = s => !s.kind ? !inSection(s.id).length : s.kind === 'kids' && !s.link;
 // A section's picture: its photo if it has one, else its line icon
 const iconSvg = s => `<svg viewBox="0 0 24 24" aria-hidden="true">${s.icon}</svg>`;
+const photoSrc = file => (file.includes('/') ? `assets/img/${esc(file)}` : imgSrc(file));
 const sectionPic = (s, size) => (s.photo
-  ? `<img src="${imgSrc(s.photo)}" alt="" width="${size}" height="${size}" loading="lazy">`
+  ? `<img src="${photoSrc(s.photo)}" alt="" width="${size}" height="${size}" loading="lazy">`
   : iconSvg(s));
 
 $('sections').innerHTML = SECTIONS.map(s => `
-  <li><a href="#shop/${esc(s.id)}" class="sec-tile">
-    <span class="sec-tile__pic${s.photo ? ' has-photo' : ''}">${sectionPic(s, 400)}${inSection(s.id).length ? '' : `<span class="sec-tile__soon">${t.comingSoon}</span>`}</span>
+  <li><a href="${sectionHref(s)}" class="sec-tile">
+    <span class="sec-tile__pic${s.photo ? ' has-photo' : ''}">${sectionPic(s, 400)}${showSoon(s) ? `<span class="sec-tile__soon">${t.comingSoon}</span>` : ''}</span>
     <span class="sec-tile__name">${esc(s.name[lang])}</span>
     <span class="sec-tile__blurb">${esc(s.blurb[lang])}</span>
     <span class="sec-tile__count">${sectionCount(s.id)}</span>
   </a></li>`).join('');
 
 // Menu under the header: every section, then a link back to the main site
-$('catsMenu').insertAdjacentHTML('beforeend', SECTIONS.map(s => `<li><a href="#shop/${esc(s.id)}" data-nav="${esc(s.id)}">${esc((s.short || s.name)[lang])}</a></li>`).join('')
+$('catsMenu').insertAdjacentHTML('beforeend', SECTIONS.map(s => `<li><a href="${sectionHref(s)}" data-nav="${esc(s.id)}">${esc((s.short || s.name)[lang])}</a></li>`).join('')
   + `<li><a href="${t.home}" class="cats__back">${esc(t.backToWorx)}</a></li>`);
 
 // Round category icons under the menu
-$('circles').innerHTML = SECTIONS.map(s => `<li><a href="#shop/${esc(s.id)}" class="circle"><span class="circle__img${s.photo ? ' has-photo' : ''}">${sectionPic(s, 200)}</span><span class="circle__name">${esc((s.short || s.name)[lang])}</span></a></li>`).join('');
+$('circles').innerHTML = SECTIONS.map(s => `<li><a href="${sectionHref(s)}" class="circle"><span class="circle__img${s.photo ? ' has-photo' : ''}">${sectionPic(s, 200)}</span><span class="circle__name">${esc((s.short || s.name)[lang])}</span></a></li>`).join('');
 
 // Search: matches words in English and Arabic names, descriptions and section names
 const norm = str => String(str).toLowerCase()
@@ -175,7 +195,7 @@ const searchProducts = (q, cat) => {
   const words = norm(q).split(/\s+/).filter(Boolean);
   return PRODUCTS.filter(p => (!cat || p.section === cat) && words.every(w => searchText[p.id].includes(w)));
 };
-$('searchCat').insertAdjacentHTML('beforeend', SECTIONS.map(s => `<option value="${esc(s.id)}">${esc(s.name[lang])}</option>`).join(''));
+$('searchCat').insertAdjacentHTML('beforeend', productSections.map(s => `<option value="${esc(s.id)}">${esc(s.name[lang])}</option>`).join(''));
 $('searchForm').addEventListener('submit', e => {
   e.preventDefault();
   const q = $('searchInput').value.trim();
@@ -211,7 +231,15 @@ const renderShop = () => {
   $('secName').textContent = v.name;
   $('productCount').textContent = v.items.length ? t.products(v.items.length) : v.search ? t.products(0) : t.comingSoon;
   $('products').innerHTML = v.items.map(cardHtml).join('');
-  $('secEmpty').hidden = v.items.length > 0;
+  const kind = v.section && v.section.kind;
+  $('secEmpty').hidden = v.items.length > 0 || !!kind;
+  $('secQuote').hidden = kind !== 'quote';
+  $('secKids').hidden = kind !== 'kids';
+  if (kind === 'quote') $('productCount').textContent = t.freeQuote;
+  if (kind === 'kids') {
+    $('kidsGo').href = kidsLink(v.section) || waLink(t.waKids);
+    $('kidsGo').textContent = kidsLink(v.section) ? t.visitKids : t.askWhatsApp;
+  }
   $('secSoon').hidden = !!v.search;
   $('noResults').hidden = !v.search;
   $('secAsk').href = waLink(v.search ? t.waIntro : t.waSection(v.name));
@@ -577,6 +605,20 @@ const revealObserver = new IntersectionObserver(entries => {
 document.querySelectorAll('.sections li, .section__head').forEach(el => {
   el.classList.add('reveal');
   revealObserver.observe(el);
+});
+
+// Kitchen quote form → WhatsApp
+$('quoteForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  const lines = [
+    t.waQuote,
+    `${t.waName}: ${data.get('name')}`,
+    `${t.waPhone}: ${data.get('phone')}`,
+    data.get('address') && `${t.waAddress}: ${data.get('address')}`,
+    data.get('message') && `${t.waMessage}: ${data.get('message')}`,
+  ].filter(Boolean);
+  window.open(waLink(lines.join('\n')), '_blank', 'noopener');
 });
 
 // WhatsApp buttons open a chat with a first message ready

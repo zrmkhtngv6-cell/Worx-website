@@ -25,8 +25,13 @@ const STORE = {
 // Shop sections, in the order they appear.
 //   short: the name under the round icon at the top of the page
 //   icon: a simple line drawing (24x24 SVG paths) used until the section has a photo
-//   photo: optional picture in assets/img/products/ for the round icon and the section tile
+//   photo: optional picture for the round icon and the section tile (in assets/img/products/, or a path under assets/img/)
+//   kind: 'quote' = no products, the section shows the free-quote form instead
+//         'kids'  = the WORX Kids section; set link to the WORX Kids website to send customers there
 const SECTIONS = [
+  { id: 'kitchens', kind: 'quote', photo: 'work/fluted-island-marble-sm.jpg', short: { en: 'Kitchens', ar: 'مطابخ' }, name: { en: 'Kitchens', ar: 'مطابخ' },
+    blurb: { en: 'Custom kitchens made in our factory. Get your free quote.', ar: 'مطابخ حسب الطلب من مصنعنا. اطلب عرض سعر مجاني.' },
+    icon: '<path d="M3 10h18v10H3zM3 14h18M8 10v10M16 10v10M6 6h4M14 6h4M5 3h14v3H5z"/>' },
   { id: 'side-tables', short: { en: 'Side Tables', ar: 'طاولات جانبية' }, name: { en: 'Side Tables', ar: 'طاولات جانبية' },
     blurb: { en: 'Compact tables for beside the sofa or bed.', ar: 'طاولات صغيرة بجانب الكنبة أو السرير.' },
     icon: '<path d="M5 7h14M7 7v13M17 7v13M7 13h10"/>' },
@@ -48,6 +53,9 @@ const SECTIONS = [
   { id: 'artworx', short: { en: 'ArtWORX', ar: 'ArtWORX' }, name: { en: 'ArtWORX', ar: 'ArtWORX' },
     blurb: { en: 'Wall art and decor pieces, designed by WORX.', ar: 'لوحات وقطع ديكور من تصميم WORX.' },
     icon: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M7 17l4-5 3 3 2-2 2 4zM9 8.5a1.5 1.5 0 1 0 0 .01"/>' },
+  { id: 'worx-kids', kind: 'kids', link: '', short: { en: 'WORX Kids', ar: 'WORX Kids' }, name: { en: 'WORX Kids', ar: 'WORX Kids' },
+    blurb: { en: "Wooden toys, kids' furniture and play areas by WORX.", ar: 'ألعاب خشبية وأثاث أطفال وأماكن لعب من WORX.' },
+    icon: '<path d="M4 13h7v7H4zM13 13h7v7h-7zM8.5 4h7v7h-7z"/>' },
 ];
 
 // One entry per product. Sections without products show "Coming soon".
