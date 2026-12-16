@@ -35,7 +35,7 @@ const SECTIONS = [
   { id: 'side-tables', photo: 'cube-side-table.jpg', short: { en: 'Side Tables', ar: 'طاولات جانبية' }, name: { en: 'Side Tables', ar: 'طاولات جانبية' },
     blurb: { en: 'Compact tables for beside the sofa or bed.', ar: 'طاولات صغيرة بجانب الكنبة أو السرير.' },
     icon: '<path d="M5 7h14M7 7v13M17 7v13M7 13h10"/>' },
-  { id: 'tv-units', short: { en: 'TV Units', ar: 'وحدات تلفزيون' }, name: { en: 'TV Units', ar: 'وحدات تلفزيون' },
+  { id: 'tv-units', photo: 'black-walnut-tv-unit.jpg', short: { en: 'TV Units', ar: 'وحدات تلفزيون' }, name: { en: 'TV Units', ar: 'وحدات تلفزيون' },
     blurb: { en: 'Wall and floor units with storage and lighting.', ar: 'وحدات حائط وأرضية بتخزين وإضاءة.' },
     icon: '<rect x="5" y="3" width="14" height="8" rx="1"/><path d="M2 15h20v5H2zM12 15v5"/>' },
   { id: 'coffee-tables', short: { en: 'Coffee Tables', ar: 'طاولات قهوة' }, name: { en: 'Coffee Tables', ar: 'طاولات قهوة' },
@@ -139,5 +139,35 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["swivel-shelf.jpg", "swivel-shelf-2.jpg", "swivel-shelf-3.jpg"],
     "name": { "en": "Red Swivel Shelf", "ar": "رف أحمر دوّار" },
     "desc": { "en": "A free-standing shelf with seven shelves that turn around a black centre pole, so you can arrange it your way.", "ar": "رف أرضي بسبع رفوف بتلف حوالين عمود أسود في النص، علشان ترتبه بالشكل اللي يعجبك." }
+  },
+  {
+    "id": "black-walnut-tv-unit", "section": "tv-units", "price": null,
+    "images": ["black-walnut-tv-unit.jpg", "black-walnut-tv-unit-2.jpg", "black-walnut-tv-unit-3.jpg"],
+    "name": { "en": "Black & Walnut TV Unit", "ar": "وحدة تلفزيون أسود وجوز" },
+    "desc": { "en": "A long, low TV unit with a black frame and three walnut doors, on a hidden base so it looks like it floats.", "ar": "وحدة تلفزيون طويلة وواطية بإطار أسود وتلات ضلف خشب جوز، على قاعدة مخفية فبتبان كأنها طايرة." }
+  },
+  {
+    "id": "chevron-walnut-tv-unit", "section": "tv-units", "price": null,
+    "images": ["chevron-walnut-tv-unit.jpg", "chevron-walnut-tv-unit-2.jpg", "chevron-walnut-tv-unit-3.jpg"],
+    "name": { "en": "Chevron Walnut TV Unit", "ar": "وحدة تلفزيون جوز شيفرون" },
+    "desc": { "en": "A walnut TV unit with four chevron-pattern doors, brass knobs and slim tapered legs.", "ar": "وحدة تلفزيون خشب جوز بأربع ضلف بنقشة شيفرون، ومقابض نحاس، وأرجل رفيعة مايلة." }
+  },
+  {
+    "id": "rounded-walnut-tv-unit", "section": "tv-units", "price": null,
+    "images": ["rounded-walnut-tv-unit.jpg", "rounded-walnut-tv-unit-2.jpg", "rounded-walnut-tv-unit-3.jpg"],
+    "name": { "en": "Rounded Walnut TV Unit", "ar": "وحدة تلفزيون جوز بأطراف مدورة" },
+    "desc": { "en": "A walnut TV unit with soft rounded corners, two side doors and two drawers in the middle.", "ar": "وحدة تلفزيون خشب جوز بأطراف مدورة، ضلفتين على الجناب ودرجين في النص." }
+  },
+  {
+    "id": "niche-walnut-tv-unit", "section": "tv-units", "price": null,
+    "images": ["niche-walnut-tv-unit.jpg", "niche-walnut-tv-unit-2.jpg", "niche-walnut-tv-unit-3.jpg"],
+    "name": { "en": "Open Niche TV Unit", "ar": "وحدة تلفزيون بفتحة مفتوحة" },
+    "desc": { "en": "A walnut TV unit with two doors, a centre drawer and an open niche for your devices.", "ar": "وحدة تلفزيون خشب جوز بضلفتين ودرج في النص وفتحة مفتوحة للأجهزة." }
+  },
+  {
+    "id": "long-walnut-tv-unit", "section": "tv-units", "price": null,
+    "images": ["long-walnut-tv-unit.jpg", "long-walnut-tv-unit-2.jpg", "long-walnut-tv-unit-3.jpg"],
+    "name": { "en": "Long Low Walnut TV Unit", "ar": "وحدة تلفزيون جوز طويلة وواطية" },
+    "desc": { "en": "A long, low walnut TV unit with three doors, standing on wide side panels.", "ar": "وحدة تلفزيون خشب جوز طويلة وواطية بتلات ضلف، واقفة على جنبين عريضين." }
   }
 ] /* PRODUCTS-JSON-END */;
