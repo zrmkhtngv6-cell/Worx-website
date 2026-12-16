@@ -115,5 +115,11 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["red-wall-shelf.jpg", "red-wall-shelf-2.jpg", "red-wall-shelf-3.jpg"],
     "name": { "en": "Red Wall Shelf", "ar": "رف حائط أحمر" },
     "desc": { "en": "A tall, slim wall shelf with an open frame and five shelves. Shown here as a pair.", "ar": "رف حائط طويل ورفيع بإطار مفتوح وخمس رفوف. معروض هنا كزوج." }
+  },
+  {
+    "id": "wooden-ladder-shelf", "section": "shelves", "price": null,
+    "images": ["wooden-ladder-shelf.jpg", "wooden-ladder-shelf-2.jpg", "wooden-ladder-shelf-3.jpg"],
+    "name": { "en": "Wooden Ladder Shelf", "ar": "رف حائط خشب سلم" },
+    "desc": { "en": "A tall wooden wall shelf with an open frame and seven shelves. Shown here as a set of three.", "ar": "رف حائط خشب طويل بإطار مفتوح وسبع رفوف. معروض هنا كمجموعة من ثلاثة." }
   }
 ] /* PRODUCTS-JSON-END */;
