@@ -207,5 +207,13 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["geometric-wall-shelf.jpg", "geometric-wall-shelf-2.jpg", "geometric-wall-shelf-3.jpg"],
     "name": {"en": "Geometric Walnut Wall Shelf", "ar": "رف حائط جوز هندسي"},
     "desc": {"en": "Walnut boxes and shelves joined in one zig-zag shape, for books and decor.", "ar": "صناديق ورفوف من خشب الجوز متوصلة في شكل زجزاج واحد، للكتب والديكور."}
+  },
+  {
+    "id": "cane-magazine-side-table",
+    "section": "side-tables",
+    "price": null,
+    "images": ["cane-magazine-side-table.jpg", "cane-magazine-side-table-2.jpg", "cane-magazine-side-table-3.jpg"],
+    "name": {"en": "Cane Magazine Side Table", "ar": "ترابيزة جانبية بخوص ومكان للمجلات"},
+    "desc": {"en": "A solid wood side table with a glass top and a woven cane rack underneath for books and magazines.", "ar": "ترابيزة جانبية من الخشب الطبيعي بسطح زجاج، وتحتها رف من الخوص المجدول للكتب والمجلات."}
   }
 ] /* PRODUCTS-JSON-END */;
