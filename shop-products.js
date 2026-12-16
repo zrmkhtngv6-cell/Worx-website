@@ -29,7 +29,7 @@ const STORE = {
 //   kind: 'quote' = no products, the section shows the free-quote form instead
 //         'kids'  = the WORX Kids section; set link to the WORX Kids website to send customers there
 const SECTIONS = [
-  { id: 'kitchens', kind: 'quote', photo: 'work/fluted-island-marble-sm.jpg', short: { en: 'Kitchens', ar: 'مطابخ' }, name: { en: 'Kitchens', ar: 'مطابخ' },
+  { id: 'kitchens', kind: 'quote', photo: 'kitchens.jpg', short: { en: 'Kitchens', ar: 'مطابخ' }, name: { en: 'Kitchens', ar: 'مطابخ' },
     blurb: { en: 'Custom kitchens made in our factory. Get your free quote.', ar: 'مطابخ حسب الطلب من مصنعنا. اطلب عرض سعر مجاني.' },
     icon: '<path d="M3 10h18v10H3zM3 14h18M8 10v10M16 10v10M6 6h4M14 6h4M5 3h14v3H5z"/>' },
   { id: 'side-tables', short: { en: 'Side Tables', ar: 'طاولات جانبية' }, name: { en: 'Side Tables', ar: 'طاولات جانبية' },
