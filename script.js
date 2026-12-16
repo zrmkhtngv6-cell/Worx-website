@@ -142,7 +142,6 @@ loopVideos.forEach(v => videoObserver.observe(v));
 // WORX Kids links: leave empty to show "Coming soon"; add the address to send visitors there
 const KIDS_LINKS = {
   kids: '', // e.g. 'https://worxkids.com'
-  shop: '', // e.g. 'https://shop.worxkids.com'
 };
 const soon = document.getElementById('soon');
 const closeSoon = () => { soon.hidden = true; };

@@ -39,7 +39,7 @@ PAIRS = [
     ('<h3 id="soonTitle">Coming soon</h3>', '<h3 id="soonTitle">قريباً</h3>'),
     ('<p>We’re putting the finishing touches on it. Stay tuned!</p>', '<p>بنحط اللمسات الأخيرة. تابعونا!</p>'),
     ('<button class="soon__close" type="button" aria-label="Close">×</button>', '<button class="soon__close" type="button" aria-label="إغلاق">×</button>'),
-    ('data-soon="shop">Shop</a>', 'data-soon="shop">المتجر</a>'),
+    ('<a href="shop.html" class="btn btn--dark nav__cta">Shop</a>', '<a href="shop-ar.html" class="btn btn--dark nav__cta">المتجر</a>'),
     ('<a href="ar.html" class="lang-switch" lang="ar" hreflang="ar">عربي</a>',
      '<a href="index.html" class="lang-switch" lang="en" hreflang="en">English</a>'),
     ('aria-label="Open menu"', 'aria-label="فتح القائمة"'),
