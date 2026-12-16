@@ -106,7 +106,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
   },
   {
     "id": "marquetry-cabinet", "section": "console", "price": null,
-    "images": ["marquetry-cabinet.jpg"],
+    "images": ["marquetry-cabinet.jpg", "marquetry-cabinet-2.jpg", "marquetry-cabinet-3.jpg"],
     "name": { "en": "Marquetry Cabinet on Legs", "ar": "دولاب ماركتري على أرجل" },
     "desc": { "en": "A one-door cabinet with a mixed-wood marquetry front, on a solid wood stand.", "ar": "دولاب بضلفة واحدة بواجهة ماركتري من أنواع خشب مختلفة، على حامل خشب طبيعي." }
   }
