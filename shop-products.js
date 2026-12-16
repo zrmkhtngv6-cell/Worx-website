@@ -169,5 +169,17 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["long-walnut-tv-unit.jpg", "long-walnut-tv-unit-2.jpg", "long-walnut-tv-unit-3.jpg"],
     "name": { "en": "Long Low Walnut TV Unit", "ar": "وحدة تلفزيون جوز طويلة وواطية" },
     "desc": { "en": "A long, low walnut TV unit with three doors, standing on wide side panels.", "ar": "وحدة تلفزيون خشب جوز طويلة وواطية بتلات ضلف، واقفة على جنبين عريضين." }
+  },
+  {
+    "id": "platform-walnut-tv-unit", "section": "tv-units", "price": null,
+    "images": ["platform-walnut-tv-unit.jpg", "platform-walnut-tv-unit-2.jpg", "platform-walnut-tv-unit-3.jpg"],
+    "name": { "en": "Walnut TV Unit with Side Platform", "ar": "وحدة تلفزيون جوز بقاعدة جانبية" },
+    "desc": { "en": "Three walnut drawers on a dark grey base that runs out into an open display shelf on one side.", "ar": "تلات أدراج خشب جوز على قاعدة رمادي غامق بتمتد على جنب وتعمل رف مفتوح للديكور." }
+  },
+  {
+    "id": "split-black-walnut-tv-unit", "section": "tv-units", "price": null,
+    "images": ["split-black-walnut-tv-unit.jpg", "split-black-walnut-tv-unit-2.jpg", "split-black-walnut-tv-unit-3.jpg"],
+    "name": { "en": "Black & Walnut Split TV Unit", "ar": "وحدة تلفزيون أسود وجوز متداخلة" },
+    "desc": { "en": "Three black drawers paired with an open walnut shelf on the side.", "ar": "تلات أدراج سودا متداخلة مع رف خشب جوز مفتوح على الجنب." }
   }
 ] /* PRODUCTS-JSON-END */;
