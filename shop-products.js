@@ -175,5 +175,37 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["split-black-walnut-tv-unit.jpg", "split-black-walnut-tv-unit-2.jpg", "split-black-walnut-tv-unit-3.jpg"],
     "name": { "en": "Black & Walnut Split TV Unit", "ar": "وحدة تلفزيون أسود وجوز متداخلة" },
     "desc": { "en": "Three black drawers paired with an open walnut shelf on the side.", "ar": "تلات أدراج سودا متداخلة مع رف خشب جوز مفتوح على الجنب." }
+  },
+  {
+    "id": "leaning-ladder-shelf",
+    "section": "shelves",
+    "price": null,
+    "images": ["leaning-ladder-shelf.jpg", "leaning-ladder-shelf-2.jpg", "leaning-ladder-shelf-3.jpg"],
+    "name": {"en": "Leaning Ladder Shelf", "ar": "رف سلم مايل"},
+    "desc": {"en": "A walnut wall shelf shaped like a leaning ladder, with four shelves that get deeper towards the bottom.", "ar": "رف حائط من خشب الجوز على شكل سلم مايل، فيه أربع رفوف بتعمق كل ما تنزل لتحت."}
+  },
+  {
+    "id": "frame-wall-shelf",
+    "section": "shelves",
+    "price": null,
+    "images": ["frame-wall-shelf.jpg", "frame-wall-shelf-2.jpg", "frame-wall-shelf-3.jpg"],
+    "name": {"en": "Frame-in-Frame Wall Shelf", "ar": "رف حائط إطار جوه إطار"},
+    "desc": {"en": "Three open walnut boxes set inside one big frame, for books, plants and decor.", "ar": "تلات صناديق مفتوحة من خشب الجوز جوه إطار كبير واحد، للكتب والزرع والديكور."}
+  },
+  {
+    "id": "slatted-bookcase",
+    "section": "shelves",
+    "price": null,
+    "images": ["slatted-bookcase.jpg", "slatted-bookcase-2.jpg", "slatted-bookcase-3.jpg"],
+    "name": {"en": "Slatted Wood Bookcase", "ar": "مكتبة خشب بشرائح"},
+    "desc": {"en": "A light-wood standing bookcase with six shelves and slatted panels that alternate from side to side.", "ar": "مكتبة واقفة من الخشب الفاتح بست رفوف، وألواح شرائح متبادلة من جنب للتاني."}
+  },
+  {
+    "id": "geometric-wall-shelf",
+    "section": "shelves",
+    "price": null,
+    "images": ["geometric-wall-shelf.jpg", "geometric-wall-shelf-2.jpg", "geometric-wall-shelf-3.jpg"],
+    "name": {"en": "Geometric Walnut Wall Shelf", "ar": "رف حائط جوز هندسي"},
+    "desc": {"en": "Walnut boxes and shelves joined in one zig-zag shape, for books and decor.", "ar": "صناديق ورفوف من خشب الجوز متوصلة في شكل زجزاج واحد، للكتب والديكور."}
   }
 ] /* PRODUCTS-JSON-END */;
