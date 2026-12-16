@@ -2,12 +2,12 @@
 
 const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
 
-// Text set from script, per page language (shop.html = en, shop-ar.html = ar)
+// Text set from script, per page language (index.html = en, ar.html = ar)
 const STRINGS = {
   en: {
     openMenu: 'Open menu', closeMenu: 'Close menu',
     searchTitle: q => (q ? `Results for “${q}”` : 'All products'),
-    backToWorx: 'Back to WORX', home: 'index.html',
+    backToWorx: 'About WORX', home: 'about.html',
     slide: (n, total) => `Slide ${n} of ${total}`,
     products: n => `${n} product${n === 1 ? '' : 's'}`,
     money: n => `${n.toLocaleString('en-US')} EGP`,
@@ -48,7 +48,7 @@ const STRINGS = {
   ar: {
     openMenu: 'فتح القائمة', closeMenu: 'إغلاق القائمة',
     searchTitle: q => (q ? `نتائج البحث عن «${q}»` : 'كل المنتجات'),
-    backToWorx: 'الرجوع لـ WORX', home: 'ar.html',
+    backToWorx: 'عن WORX', home: 'about-ar.html',
     slide: (n, total) => `الشريحة ${n} من ${total}`,
     products: n => (n === 2 ? 'منتجان' : n >= 3 && n <= 10 ? `${n} منتجات` : `${n} منتج`),
     money: n => `${n.toLocaleString('en-US')} ج.م`,

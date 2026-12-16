@@ -59,7 +59,8 @@ h3 { font-size: 1.3rem; }
 .topbar a:hover span { text-decoration: underline; }
 .topbar svg { width: 16px; height: 16px; fill: var(--gold); }
 .topbar__lang { padding: .15rem .8rem; border: 1px solid rgba(212,175,55,.7); border-radius: 999px; }
-@media (max-width: 420px) { .topbar__links { gap: 1rem; } .topbar { font-size: .8rem; } }
+.topbar .topbar__about { color: var(--gold); font-weight: 600; }
+@media (max-width: 520px) { .topbar__links { gap: 1rem; } .topbar { font-size: .8rem; } .topbar__links a:nth-child(3) { display: none; } }
 
 .header { position: sticky; top: 0; z-index: 50; background: #fff; transition: box-shadow .2s; }
 .header.is-scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.07); }

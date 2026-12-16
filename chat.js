@@ -1,5 +1,5 @@
 // WORX chat assistant: answers common questions from site info, hands off to WhatsApp.
-// Works without a server. Language follows the page (index.html = en, ar.html = ar).
+// Works without a server. Language follows the page (about.html = en, about-ar.html = ar).
 (() => {
   const WHATSAPP = '201117776327';
   const PHONE = '+201117776327';

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ar.html (Arabic, right-to-left) from index.html.
+"""Generate about-ar.html (Arabic, right-to-left) from about.html.
 
 Edit the English page, update the matching pair below, then run:
     python3 tools/build_ar.py
@@ -16,8 +16,8 @@ PAIRS = [
     ('<title>WORX | Kitchen &amp; Dressing — New Cairo</title>', '<title>WORX | مطابخ وغرف ملابس — القاهرة الجديدة</title>'),
     ('content="WORX Kitchen & Dressing — custom kitchens and dressing rooms in New Cairo. Call for a free quote."',
      'content="WORX للمطابخ وغرف الملابس — مطابخ وغرف ملابس حسب الطلب في القاهرة الجديدة. اتصل بنا لعرض سعر مجاني."'),
-    ('<meta property="og:url" content="https://worxegypt.com/">', '<meta property="og:url" content="https://worxegypt.com/ar.html">\n  <meta property="og:locale" content="ar_EG">'),
-    ('<link rel="canonical" href="https://worxegypt.com/">', '<link rel="canonical" href="https://worxegypt.com/ar.html">'),
+    ('<meta property="og:url" content="https://worxegypt.com/about.html">', '<meta property="og:url" content="https://worxegypt.com/about-ar.html">\n  <meta property="og:locale" content="ar_EG">'),
+    ('<link rel="canonical" href="https://worxegypt.com/about.html">', '<link rel="canonical" href="https://worxegypt.com/about-ar.html">'),
     ('<meta property="og:title" content="WORX | Kitchen & Dressing">', '<meta property="og:title" content="WORX | مطابخ وغرف ملابس">'),
     ('content="Your fantasies, our realities. Custom kitchens and dressing rooms in New Cairo."',
      'content="خيالكم، واقعنا. مطابخ وغرف ملابس حسب الطلب في القاهرة الجديدة."'),
@@ -39,9 +39,9 @@ PAIRS = [
     ('<h3 id="soonTitle">Coming soon</h3>', '<h3 id="soonTitle">قريباً</h3>'),
     ('<p>We’re putting the finishing touches on it. Stay tuned!</p>', '<p>بنحط اللمسات الأخيرة. تابعونا!</p>'),
     ('<button class="soon__close" type="button" aria-label="Close">×</button>', '<button class="soon__close" type="button" aria-label="إغلاق">×</button>'),
-    ('<a href="shop.html" class="btn btn--dark nav__cta">Shop</a>', '<a href="shop-ar.html" class="btn btn--dark nav__cta">المتجر</a>'),
-    ('<a href="ar.html" class="lang-switch" lang="ar" hreflang="ar">عربي</a>',
-     '<a href="index.html" class="lang-switch" lang="en" hreflang="en">English</a>'),
+    ('<a href="index.html" class="btn btn--dark nav__cta">Shop</a>', '<a href="ar.html" class="btn btn--dark nav__cta">المتجر</a>'),
+    ('<a href="about-ar.html" class="lang-switch" lang="ar" hreflang="ar">عربي</a>',
+     '<a href="about.html" class="lang-switch" lang="en" hreflang="en">English</a>'),
     ('aria-label="Open menu"', 'aria-label="فتح القائمة"'),
 
     # Hero
@@ -278,15 +278,15 @@ PAIRS = [
 
 
 def main():
-    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    html = (ROOT / 'about.html').read_text(encoding='utf-8')
     for pair in PAIRS:
         en, ar, count = pair if len(pair) == 3 else (*pair, 1)
         found = html.count(en)
         if found != count:
             raise SystemExit(f'Expected {count} match(es), found {found}: {en[:80]!r}')
         html = html.replace(en, ar)
-    (ROOT / 'ar.html').write_text(html, encoding='utf-8')
-    print(f'Wrote ar.html ({len(PAIRS)} translations)')
+    (ROOT / 'about-ar.html').write_text(html, encoding='utf-8')
+    print(f'Wrote about-ar.html ({len(PAIRS)} translations)')
 
 
 if __name__ == '__main__':

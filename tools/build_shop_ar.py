@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build shop-ar.html (Arabic, right-to-left) from shop.html.
+"""Build ar.html (the Arabic shop home page, right-to-left) from index.html.
 
 Each pair below is (English text in shop.html, Arabic replacement). Every
 occurrence is replaced. The script stops with an error if any English text
@@ -16,7 +16,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PAIRS = [
     # <head>
     ('<html lang="en">', '<html lang="ar" dir="rtl">'),
-    ('<title>Shop | WORX Kitchen &amp; Dressing</title>', '<title>المتجر | WORX للمطابخ وغرف الملابس</title>'),
+    ('<title>WORX | Kitchen &amp; Dressing — Shop, New Cairo</title>', '<title>WORX | للمطابخ وغرف الملابس — المتجر، القاهرة الجديدة</title>'),
+    ('<meta property="og:title" content="WORX | Kitchen & Dressing — Shop">', '<meta property="og:title" content="WORX | للمطابخ وغرف الملابس — المتجر">'),
+    ('<meta property="og:description" content="Furniture and decor pieces made in the WORX factory. Custom kitchens and dressing rooms in New Cairo.">',
+     '<meta property="og:description" content="قطع أثاث وديكور مصنوعة في مصنع WORX. مطابخ وغرف ملابس حسب الطلب في القاهرة الجديدة.">'),
+    ('<meta property="og:url" content="https://worxegypt.com/">', '<meta property="og:url" content="https://worxegypt.com/ar.html">\n  <meta property="og:locale" content="ar_EG">'),
+    ('<link rel="canonical" href="https://worxegypt.com/">', '<link rel="canonical" href="https://worxegypt.com/ar.html">'),
     ('content="The WORX online store — side tables, TV units, coffee tables, pot holders, shelves, consoles and ArtWORX, made in our own factory. Order on WhatsApp."',
      'content="متجر WORX الأونلاين — طاولات جانبية، وحدات تلفزيون، طاولات قهوة، حوامل زرع، أرفف، كونسول و ArtWORX، مصنوعة في مصنعنا. اطلب عبر واتساب."'),
 
@@ -24,8 +29,9 @@ PAIRS = [
     ('<span>Call us</span>', '<span>اتصل بنا</span>'),
     ('<span>Find us</span>', '<span>موقعنا</span>'),
     ('<span>WhatsApp</span>', '<span>واتساب</span>'),
-    ('<a href="shop-ar.html" class="topbar__lang" lang="ar" hreflang="ar">عربي</a>',
-     '<a href="shop.html" class="topbar__lang" lang="en" hreflang="en">English</a>'),
+    ('<a href="ar.html" class="topbar__lang" lang="ar" hreflang="ar">عربي</a>',
+     '<a href="index.html" class="topbar__lang" lang="en" hreflang="en">English</a>'),
+    ('<a href="about.html" class="topbar__about"><span>About WORX</span></a>', '<a href="about-ar.html" class="topbar__about"><span>عن WORX</span></a>'),
 
     # Header
     ('aria-label="WORX Shop — top of the page"', 'aria-label="متجر WORX — أعلى الصفحة"'),
@@ -100,9 +106,9 @@ PAIRS = [
     ('aria-label="WORX on Instagram"', 'aria-label="WORX على إنستجرام"'),
 
     # Footer
-    ('<a href="index.html" class="footer__logo">', '<a href="ar.html" class="footer__logo">'),
-    ('<p>Looking for a kitchen or a dressing room? Visit <a href="index.html">WORX Kitchen &amp; Dressing</a>.</p>',
-     '<p>بتدور على مطبخ أو غرفة ملابس؟ زور <a href="ar.html">WORX للمطابخ وغرف الملابس</a>.</p>'),
+    ('<a href="about.html" class="footer__logo">', '<a href="about-ar.html" class="footer__logo">'),
+    ('<p>Looking for a kitchen or a dressing room? See <a href="about.html">About WORX Kitchen &amp; Dressing</a>.</p>',
+     '<p>بتدور على مطبخ أو غرفة ملابس؟ شوف <a href="about-ar.html">عن WORX للمطابخ وغرف الملابس</a>.</p>'),
     ('<p>Copyright © <span id="year">2026</span> WORX I Kitchen &amp; Dressing — All rights reserved.</p>',
      '<p>حقوق النشر © <span id="year">2026</span> WORX للمطابخ وغرف الملابس — جميع الحقوق محفوظة.</p>'),
 
@@ -171,14 +177,14 @@ PAIRS = [
 
 
 def main():
-    html = (ROOT / 'shop.html').read_text(encoding='utf-8')
+    html = (ROOT / 'index.html').read_text(encoding='utf-8')
     missing = [en for en, _ in PAIRS if en not in html]
     if missing:
-        raise SystemExit('English text not found in shop.html:\n  ' + '\n  '.join(missing))
+        raise SystemExit('English text not found in index.html:\n  ' + '\n  '.join(missing))
     for en, ar in PAIRS:
         html = html.replace(en, ar)
-    (ROOT / 'shop-ar.html').write_text(html, encoding='utf-8')
-    print(f'shop-ar.html written ({len(PAIRS)} replacements)')
+    (ROOT / 'ar.html').write_text(html, encoding='utf-8')
+    print(f'ar.html written ({len(PAIRS)} replacements)')
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 // ============================================================
 //  WORX Shop settings and product list
 //  Edit this file to add products, change prices or update
-//  payment details. Both shop.html and shop-ar.html use it.
+//  payment details. Both index.html and ar.html (the shop pages) use it.
 // ============================================================
 
 const STORE = {
