@@ -94,7 +94,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
   },
   {
     "id": "patchwork-oak-console", "section": "console", "price": null,
-    "images": ["patchwork-oak-console.jpg"],
+    "images": ["patchwork-oak-console.jpg", "patchwork-oak-console-2.jpg", "patchwork-oak-console-3.jpg"],
     "name": { "en": "Patchwork Oak Console", "ar": "كونسول خشب أرو باتشورك" },
     "desc": { "en": "A two-door oak console with light and dark wood panels, on wide wooden feet.", "ar": "كونسول خشب أرو بضلفتين، بألواح خشب فاتح وغامق، على أرجل خشب عريضة." }
   },
