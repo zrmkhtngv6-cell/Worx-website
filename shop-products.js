@@ -121,5 +121,11 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["wooden-ladder-shelf.jpg", "wooden-ladder-shelf-2.jpg", "wooden-ladder-shelf-3.jpg"],
     "name": { "en": "Wooden Ladder Shelf", "ar": "رف حائط خشب سلم" },
     "desc": { "en": "A tall wooden wall shelf with an open frame and seven shelves. Shown here as a set of three.", "ar": "رف حائط خشب طويل بإطار مفتوح وسبع رفوف. معروض هنا كمجموعة من ثلاثة." }
+  },
+  {
+    "id": "swivel-shelf", "section": "shelves", "price": null,
+    "images": ["swivel-shelf.jpg", "swivel-shelf-2.jpg", "swivel-shelf-3.jpg"],
+    "name": { "en": "Red Swivel Shelf", "ar": "رف أحمر دوّار" },
+    "desc": { "en": "A free-standing shelf with seven shelves that turn around a black centre pole, so you can arrange it your way.", "ar": "رف أرضي بسبع رفوف بتلف حوالين عمود أسود في النص، علشان ترتبه بالشكل اللي يعجبك." }
   }
 ] /* PRODUCTS-JSON-END */;
