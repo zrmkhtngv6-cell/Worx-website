@@ -44,7 +44,7 @@ const SECTIONS = [
   { id: 'pot-holders', short: { en: 'Pot Holders', ar: 'حوامل زرع' }, name: { en: 'Pot Holders', ar: 'حوامل زرع' },
     blurb: { en: 'Stands and holders for your plants.', ar: 'حوامل واستاندات لنباتاتك.' },
     icon: '<path d="M12 3c-3 2-3 5 0 6 3-1 3-4 0-6zM6 12h12l-2 9H8z"/>' },
-  { id: 'shelves', short: { en: 'Shelves', ar: 'أرفف' }, name: { en: 'Shelves', ar: 'أرفف' },
+  { id: 'shelves', photo: 'red-wall-shelf.jpg', short: { en: 'Shelves', ar: 'أرفف' }, name: { en: 'Shelves', ar: 'أرفف' },
     blurb: { en: 'Floating and wall shelves in many finishes.', ar: 'أرفف معلقة وحائطية بتشطيبات متعددة.' },
     icon: '<path d="M3 6h18M3 12h18M3 18h18M5 6v14M19 6v14"/>' },
   { id: 'console', photo: 'checkerboard-console-2.jpg', short: { en: 'Consoles', ar: 'كونسول' }, name: { en: 'Consoles', ar: 'كونسول' },
@@ -109,5 +109,11 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["marquetry-cabinet-2.jpg", "marquetry-cabinet-3.jpg", "marquetry-cabinet.jpg"],
     "name": { "en": "Marquetry Cabinet on Legs", "ar": "دولاب ماركتري على أرجل" },
     "desc": { "en": "A one-door cabinet with a mixed-wood marquetry front, on a solid wood stand.", "ar": "دولاب بضلفة واحدة بواجهة ماركتري من أنواع خشب مختلفة، على حامل خشب طبيعي." }
+  },
+  {
+    "id": "red-wall-shelf", "section": "shelves", "price": null,
+    "images": ["red-wall-shelf.jpg", "red-wall-shelf-2.jpg", "red-wall-shelf-3.jpg"],
+    "name": { "en": "Red Wall Shelf", "ar": "رف حائط أحمر" },
+    "desc": { "en": "A tall, slim wall shelf with an open frame and five shelves. Shown here as a pair.", "ar": "رف حائط طويل ورفيع بإطار مفتوح وخمس رفوف. معروض هنا كزوج." }
   }
 ] /* PRODUCTS-JSON-END */;
