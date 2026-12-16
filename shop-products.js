@@ -100,7 +100,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
   },
   {
     "id": "checkerboard-console", "section": "console", "price": null,
-    "images": ["checkerboard-console.jpg"],
+    "images": ["checkerboard-console.jpg", "checkerboard-console-2.jpg", "checkerboard-console-3.jpg"],
     "name": { "en": "Checkerboard Console", "ar": "كونسول شطرنج" },
     "desc": { "en": "A four-door console in a checkerboard of natural, walnut and black wood.", "ar": "كونسول بأربع ضلف بتصميم شطرنج من الخشب الطبيعي والجوز والأسود." }
   },
