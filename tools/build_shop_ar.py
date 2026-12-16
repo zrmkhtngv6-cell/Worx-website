@@ -61,8 +61,6 @@ PAIRS = [
      '<h1 class="sr-only">متجر WORX — مصمَّم للحظات جميلة، مصنوع لك.</h1>'),
     ('alt="WORX — Crafted for beautiful moments, made for you. Modern designs, premium quality, timeless comfort."',
      'alt="WORX — مصمَّم للحظات جميلة، مصنوع لك. تصميمات عصرية، جودة عالية، وراحة تدوم."'),
-    ('alt="WORX — Happy New Year 2027. A dark wood kitchen with a lit island beside a Christmas tree."', 'alt="WORX — سنة جديدة سعيدة 2027. مطبخ خشب داكن بجزيرة مضيئة بجانب شجرة الكريسماس."'),
-    ('alt="WORX — Cheers to the new year, warm gatherings. A WORX kitchen with a long island and a Christmas tree."', 'alt="WORX — نخب السنة الجديدة ولمّات دافية. مطبخ WORX بجزيرة طويلة وشجرة الكريسماس."'),
     ('aria-label="Previous slide"', 'aria-label="الشريحة السابقة"'),
     ('aria-label="Next slide"', 'aria-label="الشريحة التالية"'),
 
