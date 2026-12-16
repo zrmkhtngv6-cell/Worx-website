@@ -91,5 +91,23 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["square-glass-side-table.jpg", "square-glass-side-table-2.jpg"],
     "name": { "en": "Square Glass Side Table", "ar": "طاولة جانبية مربعة بزجاج" },
     "desc": { "en": "A wooden frame with flat panel legs and a smoked glass top.", "ar": "إطار خشب بأرجل عريضة وسطح زجاج مدخن." }
+  },
+  {
+    "id": "patchwork-oak-console", "section": "console", "price": null,
+    "images": ["patchwork-oak-console.jpg"],
+    "name": { "en": "Patchwork Oak Console", "ar": "كونسول خشب أرو باتشورك" },
+    "desc": { "en": "A two-door oak console with light and dark wood panels, on wide wooden feet.", "ar": "كونسول خشب أرو بضلفتين، بألواح خشب فاتح وغامق، على أرجل خشب عريضة." }
+  },
+  {
+    "id": "checkerboard-console", "section": "console", "price": null,
+    "images": ["checkerboard-console.jpg"],
+    "name": { "en": "Checkerboard Console", "ar": "كونسول شطرنج" },
+    "desc": { "en": "A four-door console in a checkerboard of natural, walnut and black wood.", "ar": "كونسول بأربع ضلف بتصميم شطرنج من الخشب الطبيعي والجوز والأسود." }
+  },
+  {
+    "id": "marquetry-cabinet", "section": "console", "price": null,
+    "images": ["marquetry-cabinet.jpg"],
+    "name": { "en": "Marquetry Cabinet on Legs", "ar": "دولاب ماركتري على أرجل" },
+    "desc": { "en": "A one-door cabinet with a mixed-wood marquetry front, on a solid wood stand.", "ar": "دولاب بضلفة واحدة بواجهة ماركتري من أنواع خشب مختلفة، على حامل خشب طبيعي." }
   }
 ] /* PRODUCTS-JSON-END */;
