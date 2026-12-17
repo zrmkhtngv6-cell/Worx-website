@@ -153,7 +153,8 @@ const sectionById = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
 const inSection = id => PRODUCTS.filter(p => p.section === id);
 // Special sections: kind 'quote' (free-quote form) and kind 'kids' (WORX Kids, linked once its site is live)
 const productSections = SECTIONS.filter(s => !s.kind);
-const kidsLink = s => s.kind === 'kids' && s.link;
+// link is one address, or { en, ar } so each language opens its own page
+const kidsLink = s => s.kind === 'kids' && s.link && (typeof s.link === 'string' ? s.link : s.link[lang]);
 const sectionCount = id => {
   const s = sectionById[id];
   if (s.kind === 'quote') return t.freeQuote;
@@ -161,8 +162,8 @@ const sectionCount = id => {
   const n = inSection(id).length;
   return n ? t.products(n) : t.comingSoon;
 };
-const sectionHref = s => (kidsLink(s) ? `${esc(s.link)}" target="_blank" rel="noopener` : `#shop/${esc(s.id)}`);
-const showSoon = s => !s.kind ? !inSection(s.id).length : s.kind === 'kids' && !s.link;
+const sectionHref = s => (kidsLink(s) ? `${esc(kidsLink(s))}" target="_blank" rel="noopener` : `#shop/${esc(s.id)}`);
+const showSoon = s => !s.kind ? !inSection(s.id).length : s.kind === 'kids' && !kidsLink(s);
 // A section's picture: its photo if it has one, else its line icon
 const iconSvg = s => `<svg viewBox="0 0 24 24" aria-hidden="true">${s.icon}</svg>`;
 const photoSrc = file => (file.includes('/') ? `assets/img/${esc(file)}` : imgSrc(file));

@@ -90,8 +90,8 @@ PAIRS = [
     ('<p class="quote-form__note">Opens WhatsApp with your message ready to send to 01117776327.</p>', '<p class="quote-form__note">هيفتح واتساب ورسالتك جاهزة للإرسال إلى 01117776327.</p>'),
 
     # WORX Kids
-    ("<p>Wooden toys, kids' furniture, kids' rooms and play areas by WORX. Our WORX Kids store is opening soon.</p>",
-     '<p>ألعاب خشبية وأثاث وغرف أطفال وأماكن لعب من WORX. متجر WORX Kids هيفتح قريباً.</p>'),
+    ("<p>Wooden toys, kids' furniture, kids' rooms and play areas by WORX. Visit the WORX Kids website to see everything.</p>",
+     '<p>ألعاب خشبية وأثاث وغرف أطفال وأماكن لعب من WORX. زور موقع WORX Kids وشوف كل حاجة.</p>'),
     ('id="kidsGo" target="_blank" rel="noopener">Ask on WhatsApp</a>', 'id="kidsGo" target="_blank" rel="noopener">اسأل عبر واتساب</a>'),
 
     # FAQ
