@@ -41,7 +41,7 @@ const SECTIONS = [
   { id: 'coffee-tables', photo: 'lattice-glass-coffee-table.jpg', short: { en: 'Coffee Tables', ar: 'طاولات قهوة' }, name: { en: 'Coffee Tables', ar: 'طاولات قهوة' },
     blurb: { en: 'Centre tables for your living room.', ar: 'طاولات وسط لغرفة المعيشة.' },
     icon: '<path d="M3 11h18M5 11l-1 7M19 11l1 7M8 15h8"/>' },
-  { id: 'pot-holders', short: { en: 'Pot Holders', ar: 'حوامل زرع' }, name: { en: 'Pot Holders', ar: 'حوامل زرع' },
+  { id: 'pot-holders', photo: 'walnut-plant-stand.jpg', short: { en: 'Pot Holders', ar: 'حوامل زرع' }, name: { en: 'Pot Holders', ar: 'حوامل زرع' },
     blurb: { en: 'Stands and holders for your plants.', ar: 'حوامل واستاندات لنباتاتك.' },
     icon: '<path d="M12 3c-3 2-3 5 0 6 3-1 3-4 0-6zM6 12h12l-2 9H8z"/>' },
   { id: 'shelves', photo: 'wooden-ladder-shelf.jpg', short: { en: 'Shelves', ar: 'أرفف' }, name: { en: 'Shelves', ar: 'أرفف' },
@@ -247,5 +247,21 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["panel-walnut-coffee-table.jpg", "panel-walnut-coffee-table-2.jpg", "panel-walnut-coffee-table-3.jpg"],
     "name": {"en": "Panel Walnut Coffee Table", "ar": "ترابيزة قهوة جوز بألواح"},
     "desc": {"en": "A clear glass top resting on crossed walnut panels with soft rounded corners.", "ar": "سطح زجاج شفاف على ألواح خشب جوز متقاطعة بأركان مدورة ناعمة."}
+  },
+  {
+    "id": "walnut-plant-stand",
+    "section": "pot-holders",
+    "price": null,
+    "images": ["walnut-plant-stand.jpg", "walnut-plant-stand-2.jpg"],
+    "name": {"en": "Walnut Plant Stand", "ar": "حامل زرع خشب جوز"},
+    "desc": {"en": "A tall walnut stand with three tapered legs that holds a plant pot off the floor.", "ar": "حامل طويل من خشب الجوز بتلات رجول مدببة، بيرفع قصرية الزرع من على الأرض."}
+  },
+  {
+    "id": "grid-walnut-coffee-table",
+    "section": "coffee-tables",
+    "price": null,
+    "images": ["grid-walnut-coffee-table.jpg", "grid-walnut-coffee-table-2.jpg", "grid-walnut-coffee-table-3.jpg"],
+    "name": {"en": "Grid Walnut Coffee Table", "ar": "ترابيزة قهوة جوز شبكة"},
+    "desc": {"en": "A long, low coffee table made entirely of an open walnut grid.", "ar": "ترابيزة قهوة طويلة وواطية معمولة كلها من شبكة خشب جوز مفتوحة."}
   }
 ] /* PRODUCTS-JSON-END */;
