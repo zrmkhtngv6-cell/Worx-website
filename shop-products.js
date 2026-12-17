@@ -62,6 +62,7 @@ const SECTIONS = [
 // The list between the PRODUCTS-JSON markers must stay valid JSON (double quotes, no comments,
 // no comma after the last item), because the card-payment Worker reads prices from it.
 // Photos go in assets/img/products/ (square works best): first = main photo, second = hover photo.
+// "size": { "w", "d", "h" } in cm (or { "dia", "h" } for round pieces); "per": "each" (one piece of a set) or "set" (all pieces together).
 // "price": null shows the "xxxx EGP" placeholder with an "Ask on WhatsApp" button instead of "Add to cart".
 // "oldPrice" shows a crossed-out price. "badge" shows a small label on the photo.
 //
@@ -76,102 +77,119 @@ const SECTIONS = [
 const PRODUCTS = /* PRODUCTS-JSON-START */ [
   {
     "id": "cube-side-table", "section": "side-tables", "price": null,
+    "size": {"w": 45, "d": 45, "h": 50},
     "images": ["cube-side-table.jpg", "cube-side-table-2.jpg", "cube-side-table-3.jpg"],
     "name": { "en": "Cube Side Table", "ar": "طاولة جانبية مكعب" },
     "desc": { "en": "A wooden cube with round cut-outs and a smoked glass top.", "ar": "مكعب خشب بفتحات دائرية وسطح زجاج مدخن." }
   },
   {
     "id": "round-glass-side-table", "section": "side-tables", "price": null,
+    "size": {"dia": 50, "h": 55},
     "images": ["round-glass-side-table.jpg", "round-glass-side-table-2.jpg"],
     "name": { "en": "Round Glass Side Table", "ar": "طاولة جانبية دائرية بزجاج" },
     "desc": { "en": "A round wooden frame on three rounded legs, with a tinted glass top.", "ar": "إطار خشب دائري على ثلاث أرجل مستديرة، بسطح زجاج ملوّن." }
   },
   {
     "id": "square-glass-side-table", "section": "side-tables", "price": null,
+    "size": {"w": 50, "d": 50, "h": 55},
     "images": ["square-glass-side-table.jpg", "square-glass-side-table-2.jpg"],
     "name": { "en": "Square Glass Side Table", "ar": "طاولة جانبية مربعة بزجاج" },
     "desc": { "en": "A wooden frame with flat panel legs and a smoked glass top.", "ar": "إطار خشب بأرجل عريضة وسطح زجاج مدخن." }
   },
   {
     "id": "patchwork-oak-console", "section": "console", "price": null,
+    "size": {"w": 100, "d": 40, "h": 80},
     "images": ["patchwork-oak-console-3.jpg", "patchwork-oak-console-2.jpg", "patchwork-oak-console.jpg"],
     "name": { "en": "Patchwork Wood Console", "ar": "كونسول خشب باتشورك" },
     "desc": { "en": "A two-door wooden console with light and dark wood panels, on wide wooden feet.", "ar": "كونسول خشب بضلفتين، بألواح خشب فاتح وغامق، على أرجل خشب عريضة." }
   },
   {
     "id": "checkerboard-console", "section": "console", "price": null,
+    "size": {"w": 160, "d": 40, "h": 80},
     "images": ["checkerboard-console-2.jpg", "checkerboard-console-3.jpg", "checkerboard-console.jpg"],
     "name": { "en": "Checkerboard Console", "ar": "كونسول شطرنج" },
     "desc": { "en": "A four-door console in a checkerboard of natural, dark and black wood.", "ar": "كونسول بأربع ضلف بتصميم شطرنج من الخشب الطبيعي والغامق والأسود." }
   },
   {
     "id": "marquetry-cabinet", "section": "console", "price": null,
+    "size": {"w": 70, "d": 40, "h": 110},
     "images": ["marquetry-cabinet-2.jpg", "marquetry-cabinet-3.jpg", "marquetry-cabinet.jpg"],
     "name": { "en": "Marquetry Cabinet on Legs", "ar": "دولاب ماركتري على أرجل" },
     "desc": { "en": "A one-door cabinet with a mixed-wood marquetry front, on a solid wood stand.", "ar": "دولاب بضلفة واحدة بواجهة ماركتري من أنواع خشب مختلفة، على حامل خشب طبيعي." }
   },
   {
     "id": "fluted-walnut-console", "section": "console", "price": null,
+    "size": {"w": 120, "d": 35, "h": 80},
     "images": ["fluted-walnut-console.jpg", "fluted-walnut-console-2.jpg", "fluted-walnut-console-3.jpg"],
     "name": { "en": "Fluted Wood Console", "ar": "كونسول خشب مضلع" },
     "desc": { "en": "A wooden console with a fluted front band and an open shelf below.", "ar": "كونسول خشب بواجهة مضلعة من فوق ورف مفتوح من تحت." }
   },
   {
     "id": "waterfall-console", "section": "console", "price": null,
+    "size": {"w": 120, "d": 35, "h": 80},
     "images": ["waterfall-console.jpg", "waterfall-console-2.jpg", "waterfall-console-3.jpg"],
     "name": { "en": "Waterfall Wood Console", "ar": "كونسول خشب ووترفول" },
     "desc": { "en": "A simple, chunky wooden console where the top flows down into wide side panels.", "ar": "كونسول خشب بسيط وتقيل، السطح بينزل على جنبين عريضين." }
   },
   {
     "id": "wooden-ladder-shelf", "section": "shelves", "price": null,
+    "size": {"w": 40, "d": 20, "h": 180, "per": "each"},
     "images": ["wooden-ladder-shelf.jpg", "wooden-ladder-shelf-2.jpg", "wooden-ladder-shelf-3.jpg"],
     "name": { "en": "Wooden Ladder Shelf", "ar": "رف حائط خشب سلم" },
     "desc": { "en": "A tall wooden wall shelf with an open frame and seven shelves. Shown here as a set of three.", "ar": "رف حائط خشب طويل بإطار مفتوح وسبع رفوف. معروض هنا كمجموعة من ثلاثة." }
   },
   {
     "id": "swivel-shelf", "section": "shelves", "price": null,
+    "size": {"w": 40, "d": 40, "h": 160},
     "images": ["swivel-shelf.jpg", "swivel-shelf-2.jpg", "swivel-shelf-3.jpg"],
     "name": { "en": "Red Swivel Shelf", "ar": "رف أحمر دوّار" },
     "desc": { "en": "A free-standing shelf with seven shelves that turn around a black centre pole, so you can arrange it your way.", "ar": "رف أرضي بسبع رفوف بتلف حوالين عمود أسود في النص، علشان ترتبه بالشكل اللي يعجبك." }
   },
   {
     "id": "black-walnut-tv-unit", "section": "tv-units", "price": null,
+    "size": {"w": 180, "d": 40, "h": 45},
     "images": ["black-walnut-tv-unit.jpg", "black-walnut-tv-unit-2.jpg", "black-walnut-tv-unit-3.jpg"],
     "name": { "en": "Black & Wood TV Unit", "ar": "وحدة تلفزيون أسود وخشب" },
     "desc": { "en": "A long, low TV unit with a black frame and three wooden doors, on a hidden base so it looks like it floats.", "ar": "وحدة تلفزيون طويلة وواطية بإطار أسود وتلات ضلف خشب، على قاعدة مخفية فبتبان كأنها طايرة." }
   },
   {
     "id": "chevron-walnut-tv-unit", "section": "tv-units", "price": null,
+    "size": {"w": 160, "d": 40, "h": 60},
     "images": ["chevron-walnut-tv-unit.jpg", "chevron-walnut-tv-unit-2.jpg", "chevron-walnut-tv-unit-3.jpg"],
     "name": { "en": "Chevron Wood TV Unit", "ar": "وحدة تلفزيون خشب شيفرون" },
     "desc": { "en": "A wooden TV unit with four chevron-pattern doors, brass knobs and slim tapered legs.", "ar": "وحدة تلفزيون خشب بأربع ضلف بنقشة شيفرون، ومقابض نحاس، وأرجل رفيعة مايلة." }
   },
   {
     "id": "rounded-walnut-tv-unit", "section": "tv-units", "price": null,
+    "size": {"w": 180, "d": 40, "h": 55},
     "images": ["rounded-walnut-tv-unit.jpg", "rounded-walnut-tv-unit-2.jpg", "rounded-walnut-tv-unit-3.jpg"],
     "name": { "en": "Rounded Wood TV Unit", "ar": "وحدة تلفزيون خشب بأطراف مدورة" },
     "desc": { "en": "A wooden TV unit with soft rounded corners, two side doors and two drawers in the middle.", "ar": "وحدة تلفزيون خشب بأطراف مدورة، ضلفتين على الجناب ودرجين في النص." }
   },
   {
     "id": "niche-walnut-tv-unit", "section": "tv-units", "price": null,
+    "size": {"w": 160, "d": 40, "h": 55},
     "images": ["niche-walnut-tv-unit.jpg", "niche-walnut-tv-unit-2.jpg", "niche-walnut-tv-unit-3.jpg"],
     "name": { "en": "Open Niche TV Unit", "ar": "وحدة تلفزيون بفتحة مفتوحة" },
     "desc": { "en": "A wooden TV unit with two doors, a centre drawer and an open niche for your devices.", "ar": "وحدة تلفزيون خشب بضلفتين ودرج في النص وفتحة مفتوحة للأجهزة." }
   },
   {
     "id": "long-walnut-tv-unit", "section": "tv-units", "price": null,
+    "size": {"w": 200, "d": 40, "h": 45},
     "images": ["long-walnut-tv-unit.jpg", "long-walnut-tv-unit-2.jpg", "long-walnut-tv-unit-3.jpg"],
     "name": { "en": "Long Low Wood TV Unit", "ar": "وحدة تلفزيون خشب طويلة وواطية" },
     "desc": { "en": "A long, low wooden TV unit with three doors, standing on wide side panels.", "ar": "وحدة تلفزيون خشب طويلة وواطية بتلات ضلف، واقفة على جنبين عريضين." }
   },
   {
     "id": "platform-walnut-tv-unit", "section": "tv-units", "price": null,
+    "size": {"w": 220, "d": 40, "h": 45},
     "images": ["platform-walnut-tv-unit.jpg", "platform-walnut-tv-unit-2.jpg", "platform-walnut-tv-unit-3.jpg"],
     "name": { "en": "Wood TV Unit with Side Platform", "ar": "وحدة تلفزيون خشب بقاعدة جانبية" },
     "desc": { "en": "Three wooden drawers on a dark grey base that runs out into an open display shelf on one side.", "ar": "تلات أدراج خشب على قاعدة رمادي غامق بتمتد على جنب وتعمل رف مفتوح للديكور." }
   },
   {
     "id": "split-black-walnut-tv-unit", "section": "tv-units", "price": null,
+    "size": {"w": 200, "d": 40, "h": 50},
     "images": ["split-black-walnut-tv-unit.jpg", "split-black-walnut-tv-unit-2.jpg", "split-black-walnut-tv-unit-3.jpg"],
     "name": { "en": "Black & Wood Split TV Unit", "ar": "وحدة تلفزيون أسود وخشب متداخلة" },
     "desc": { "en": "Three black drawers paired with an open wooden shelf on the side.", "ar": "تلات أدراج سودا متداخلة مع رف خشب مفتوح على الجنب." }
@@ -180,6 +198,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "leaning-ladder-shelf",
     "section": "shelves",
     "price": null,
+    "size": {"w": 60, "d": 30, "h": 150},
     "images": ["leaning-ladder-shelf.jpg", "leaning-ladder-shelf-2.jpg", "leaning-ladder-shelf-3.jpg"],
     "name": {"en": "Leaning Ladder Shelf", "ar": "رف سلم مايل"},
     "desc": { "en": "A wooden wall shelf shaped like a leaning ladder, with four shelves that get deeper towards the bottom.", "ar": "رف حائط من الخشب على شكل سلم مايل، فيه أربع رفوف بتعمق كل ما تنزل لتحت." }
@@ -188,6 +207,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "frame-wall-shelf",
     "section": "shelves",
     "price": null,
+    "size": {"w": 60, "d": 20, "h": 120},
     "images": ["frame-wall-shelf.jpg", "frame-wall-shelf-2.jpg", "frame-wall-shelf-3.jpg"],
     "name": {"en": "Frame-in-Frame Wall Shelf", "ar": "رف حائط إطار جوه إطار"},
     "desc": { "en": "Three open wooden boxes set inside one big frame, for books, plants and decor.", "ar": "تلات صناديق مفتوحة من الخشب جوه إطار كبير واحد، للكتب والزرع والديكور." }
@@ -196,6 +216,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "slatted-bookcase",
     "section": "shelves",
     "price": null,
+    "size": {"w": 90, "d": 35, "h": 180},
     "images": ["slatted-bookcase.jpg", "slatted-bookcase-2.jpg", "slatted-bookcase-3.jpg"],
     "name": {"en": "Slatted Wood Bookcase", "ar": "مكتبة خشب بشرائح"},
     "desc": {"en": "A light-wood standing bookcase with six shelves and slatted panels that alternate from side to side.", "ar": "مكتبة واقفة من الخشب الفاتح بست رفوف، وألواح شرائح متبادلة من جنب للتاني."}
@@ -204,6 +225,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "geometric-wall-shelf",
     "section": "shelves",
     "price": null,
+    "size": {"w": 100, "d": 20, "h": 120},
     "images": ["geometric-wall-shelf.jpg", "geometric-wall-shelf-2.jpg", "geometric-wall-shelf-3.jpg"],
     "name": { "en": "Geometric Wood Wall Shelf", "ar": "رف حائط خشب هندسي" },
     "desc": { "en": "Wooden boxes and shelves joined in one zig-zag shape, for books and decor.", "ar": "صناديق ورفوف من الخشب متوصلة في شكل زجزاج واحد، للكتب والديكور." }
@@ -212,6 +234,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "cane-magazine-side-table",
     "section": "side-tables",
     "price": null,
+    "size": {"w": 55, "d": 40, "h": 55},
     "images": ["cane-magazine-side-table.jpg", "cane-magazine-side-table-2.jpg", "cane-magazine-side-table-3.jpg"],
     "name": {"en": "Cane Magazine Side Table", "ar": "ترابيزة جانبية بخوص ومكان للمجلات"},
     "desc": {"en": "A solid wood side table with a glass top and a woven cane rack underneath for books and magazines.", "ar": "ترابيزة جانبية من الخشب الطبيعي بسطح زجاج، وتحتها رف من الخوص المجدول للكتب والمجلات."}
@@ -220,6 +243,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "capsule-glass-coffee-table",
     "section": "coffee-tables",
     "price": null,
+    "size": {"w": 100, "d": 100, "h": 40},
     "images": ["capsule-glass-coffee-table.jpg", "capsule-glass-coffee-table-2.jpg", "capsule-glass-coffee-table-3.jpg"],
     "name": {"en": "Capsule Glass Coffee Table", "ar": "ترابيزة قهوة زجاج بقاعدة كبسولة"},
     "desc": {"en": "A smoked glass top with rounded corners on a base of stacked capsule-shaped wood pieces.", "ar": "سطح زجاج فاميه بأركان مدورة على قاعدة من قطع خشب على شكل كبسولات فوق بعض."}
@@ -228,6 +252,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "z-leg-walnut-coffee-table",
     "section": "coffee-tables",
     "price": null,
+    "size": {"w": 120, "d": 60, "h": 40},
     "images": ["z-leg-walnut-coffee-table.jpg", "z-leg-walnut-coffee-table-2.jpg", "z-leg-walnut-coffee-table-3.jpg"],
     "name": { "en": "Z-Leg Wood Coffee Table", "ar": "ترابيزة قهوة خشب برجل Z" },
     "desc": { "en": "A clear glass top held by two wooden frames with Z-shaped legs.", "ar": "سطح زجاج شفاف ماسكينه إطارين من الخشب برجول على شكل حرف Z." }
@@ -236,6 +261,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "lattice-glass-coffee-table",
     "section": "coffee-tables",
     "price": null,
+    "size": {"w": 100, "d": 100, "h": 40},
     "images": ["lattice-glass-coffee-table.jpg", "lattice-glass-coffee-table-2.jpg", "lattice-glass-coffee-table-3.jpg"],
     "name": {"en": "Lattice Glass Coffee Table", "ar": "ترابيزة قهوة زجاج بشبكة خشب"},
     "desc": { "en": "A square glass top over a wooden lattice grid, standing on four solid wood block legs.", "ar": "سطح زجاج مربع فوق شبكة من الخشب، على أربع رجول خشب مصمت." }
@@ -244,6 +270,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "panel-walnut-coffee-table",
     "section": "coffee-tables",
     "price": null,
+    "size": {"w": 120, "d": 70, "h": 40},
     "images": ["panel-walnut-coffee-table.jpg", "panel-walnut-coffee-table-2.jpg", "panel-walnut-coffee-table-3.jpg"],
     "name": { "en": "Panel Wood Coffee Table", "ar": "ترابيزة قهوة خشب بألواح" },
     "desc": { "en": "A clear glass top resting on crossed wooden panels with soft rounded corners.", "ar": "سطح زجاج شفاف على ألواح خشب متقاطعة بأركان مدورة ناعمة." }
@@ -252,6 +279,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "walnut-plant-stand",
     "section": "pot-holders",
     "price": null,
+    "size": {"w": 35, "d": 35, "h": 75},
     "images": ["walnut-plant-stand.jpg", "walnut-plant-stand-2.jpg"],
     "name": { "en": "Wooden Plant Stand", "ar": "حامل زرع خشب" },
     "desc": { "en": "A tall wooden stand with three tapered legs that holds a plant pot off the floor.", "ar": "حامل طويل من الخشب بتلات رجول مدببة، بيرفع قصرية الزرع من على الأرض." }
@@ -260,6 +288,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "grid-walnut-coffee-table",
     "section": "coffee-tables",
     "price": null,
+    "size": {"w": 140, "d": 70, "h": 35},
     "images": ["grid-walnut-coffee-table.jpg", "grid-walnut-coffee-table-2.jpg", "grid-walnut-coffee-table-3.jpg"],
     "name": { "en": "Grid Wood Coffee Table", "ar": "ترابيزة قهوة خشب شبكة" },
     "desc": { "en": "A long, low coffee table made entirely of an open wooden grid.", "ar": "ترابيزة قهوة طويلة وواطية معمولة كلها من شبكة خشب مفتوحة." }
@@ -268,6 +297,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "curved-walnut-plant-stand",
     "section": "pot-holders",
     "price": null,
+    "size": {"w": 35, "d": 35, "h": 70},
     "images": ["curved-walnut-plant-stand.jpg", "curved-walnut-plant-stand-2.jpg"],
     "name": { "en": "Curved Wood Plant Stand", "ar": "حامل زرع خشب برجول مقوسة" },
     "desc": { "en": "A wooden plant stand with three curved legs and a round shelf for the pot.", "ar": "حامل زرع من الخشب بتلات رجول مقوسة ورف مدور للقصرية." }
@@ -276,6 +306,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "interlocking-walnut-coffee-table",
     "section": "coffee-tables",
     "price": null,
+    "size": {"w": 130, "d": 60, "h": 38, "per": "set"},
     "images": ["interlocking-walnut-coffee-table.jpg", "interlocking-walnut-coffee-table-2.jpg", "interlocking-walnut-coffee-table-3.jpg"],
     "name": { "en": "Interlocking Wood Coffee Table", "ar": "ترابيزة قهوة خشب متداخلة" },
     "desc": { "en": "Two L-shaped wooden tables on panel legs that fit together into one coffee table.", "ar": "ترابيزتين من الخشب على شكل حرف L برجول ألواح، بيتركبوا في بعض ويبقوا ترابيزة قهوة واحدة." }
@@ -284,6 +315,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "round-glass-diamond-coffee-table",
     "section": "coffee-tables",
     "price": null,
+    "size": {"dia": 100, "h": 40},
     "images": ["round-glass-diamond-coffee-table.jpg", "round-glass-diamond-coffee-table-2.jpg"],
     "name": {"en": "Round Glass Diamond Coffee Table", "ar": "ترابيزة قهوة زجاج مدورة بقاعدة معينات"},
     "desc": { "en": "A round clear glass top on a base of open wooden boxes set at an angle, with space for books and magazines.", "ar": "سطح زجاج شفاف مدور على قاعدة من صناديق خشب مفتوحة ومايلة، فيها مكان للكتب والمجلات." }

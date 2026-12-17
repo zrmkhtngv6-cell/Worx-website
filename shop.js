@@ -13,6 +13,8 @@ const STRINGS = {
     money: n => `${n.toLocaleString('en-US')} EGP`,
     hidden: 'xxxx EGP',
     priceOnRequest: 'Price on request',
+    size: z => `Size: ${z.dia ? `${z.dia} cm diameter × ${z.h} cm high` : `${z.w} × ${z.d} × ${z.h} cm (W × D × H)`}${z.per === 'each' ? ', each piece' : z.per === 'set' ? ', both pieces together' : ''}`,
+    customSize: 'Can be made in the size that suits you',
     stepTotal: '<strong>1.</strong> Tap "Send order". We\'ll reply on WhatsApp with your order total.',
     doneTotal: 'Your order <strong class="js-order-id"></strong> is ready in WhatsApp. Send it, and we\'ll reply with the total to transfer.',
     comingSoon: 'Coming soon',
@@ -58,6 +60,8 @@ const STRINGS = {
     money: n => `${n.toLocaleString('en-US')} ج.م`,
     hidden: 'xxxx ج.م',
     priceOnRequest: 'السعر عند الطلب',
+    size: z => `المقاس: ${z.dia ? `قطر ${z.dia} × ارتفاع ${z.h} سم` : `${z.w} × ${z.d} × ${z.h} سم (عرض × عمق × ارتفاع)`}${z.per === 'each' ? '، للقطعة الواحدة' : z.per === 'set' ? '، القطعتين مع بعض' : ''}`,
+    customSize: 'ممكن نعمله بالمقاس اللي يناسبك',
     stepTotal: '<strong>١.</strong> اضغط "أرسل الطلب"، وسنرد عليك على واتساب بإجمالي طلبك.',
     doneTotal: 'طلبك <strong class="js-order-id"></strong> جاهز في واتساب. أرسله وسنرد عليك بالإجمالي المطلوب تحويله.',
     comingSoon: 'قريباً',
@@ -142,6 +146,7 @@ const cardHtml = p => `
     </button>
     <h3><button type="button" class="product__name" data-open="${esc(p.id)}">${esc(p.name[lang])}</button></h3>
     <p>${esc(p.desc[lang])}</p>
+    ${p.size ? `<p class="product__size">${esc(t.size(p.size))}<br><span>${t.customSize}</span></p>` : ''}
     <div class="product__foot">
       ${priceHtml(p)}
       ${actionHtml(p)}
@@ -312,8 +317,10 @@ const openProduct = id => {
   $('pmName').textContent = p.name[lang];
   $('pmPrice').innerHTML = priceHtml(p);
   $('pmLong').textContent = (p.long || p.desc)[lang];
-  $('pmDetails').innerHTML = p.details ? p.details[lang].map(d => `<li>${esc(d)}</li>`).join('') : '';
-  $('pmDetails').hidden = !p.details;
+  // Size lines come first, then any extra details
+  const details = [...(p.size ? [t.size(p.size), t.customSize] : []), ...(p.details ? p.details[lang] : [])];
+  $('pmDetails').innerHTML = details.map(d => `<li>${esc(d)}</li>`).join('');
+  $('pmDetails').hidden = !details.length;
   $('pmAction').innerHTML = actionHtml(p).replace('product__add', 'product__add product__add--modal');
   $('pmThumbs').innerHTML = p.images.length > 1
     ? p.images.map((f, i) => `<button type="button" data-photo="${i}" aria-label="${t.photo(i + 1)}"><img src="${imgSrc(f)}" alt="" width="72" height="72"></button>`).join('')
