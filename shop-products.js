@@ -244,7 +244,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "panel-walnut-coffee-table",
     "section": "coffee-tables",
     "price": null,
-    "images": ["panel-walnut-coffee-table.jpg", "panel-walnut-coffee-table-2.jpg", "panel-walnut-coffee-table-3.jpg"],
+    "images": ["panel-walnut-coffee-table.jpg", "panel-walnut-coffee-table-2.jpg", "panel-walnut-coffee-table-3.jpg", "panel-walnut-coffee-table-4.jpg"],
     "name": {"en": "Panel Walnut Coffee Table", "ar": "ترابيزة قهوة جوز بألواح"},
     "desc": {"en": "A clear glass top resting on crossed walnut panels with soft rounded corners.", "ar": "سطح زجاج شفاف على ألواح خشب جوز متقاطعة بأركان مدورة ناعمة."}
   },
@@ -271,5 +271,21 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["curved-walnut-plant-stand.jpg", "curved-walnut-plant-stand-2.jpg"],
     "name": {"en": "Curved Walnut Plant Stand", "ar": "حامل زرع جوز برجول مقوسة"},
     "desc": {"en": "A walnut plant stand with three curved legs and a round shelf for the pot.", "ar": "حامل زرع من خشب الجوز بتلات رجول مقوسة ورف مدور للقصرية."}
+  },
+  {
+    "id": "interlocking-walnut-coffee-table",
+    "section": "coffee-tables",
+    "price": null,
+    "images": ["interlocking-walnut-coffee-table.jpg", "interlocking-walnut-coffee-table-2.jpg", "interlocking-walnut-coffee-table-3.jpg"],
+    "name": {"en": "Interlocking Walnut Coffee Table", "ar": "ترابيزة قهوة جوز متداخلة"},
+    "desc": {"en": "Two L-shaped walnut tables on panel legs that fit together into one coffee table.", "ar": "ترابيزتين من خشب الجوز على شكل حرف L برجول ألواح، بيتركبوا في بعض ويبقوا ترابيزة قهوة واحدة."}
+  },
+  {
+    "id": "round-glass-diamond-coffee-table",
+    "section": "coffee-tables",
+    "price": null,
+    "images": ["round-glass-diamond-coffee-table.jpg", "round-glass-diamond-coffee-table-2.jpg"],
+    "name": {"en": "Round Glass Diamond Coffee Table", "ar": "ترابيزة قهوة زجاج مدورة بقاعدة معينات"},
+    "desc": {"en": "A round clear glass top on a base of open walnut boxes set at an angle, with space for books and magazines.", "ar": "سطح زجاج شفاف مدور على قاعدة من صناديق خشب جوز مفتوحة ومايلة، فيها مكان للكتب والمجلات."}
   }
 ] /* PRODUCTS-JSON-END */;
