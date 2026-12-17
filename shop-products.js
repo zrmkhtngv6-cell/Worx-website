@@ -263,5 +263,13 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["grid-walnut-coffee-table.jpg", "grid-walnut-coffee-table-2.jpg", "grid-walnut-coffee-table-3.jpg"],
     "name": {"en": "Grid Walnut Coffee Table", "ar": "ترابيزة قهوة جوز شبكة"},
     "desc": {"en": "A long, low coffee table made entirely of an open walnut grid.", "ar": "ترابيزة قهوة طويلة وواطية معمولة كلها من شبكة خشب جوز مفتوحة."}
+  },
+  {
+    "id": "curved-walnut-plant-stand",
+    "section": "pot-holders",
+    "price": null,
+    "images": ["curved-walnut-plant-stand.jpg", "curved-walnut-plant-stand-2.jpg"],
+    "name": {"en": "Curved Walnut Plant Stand", "ar": "حامل زرع جوز برجول مقوسة"},
+    "desc": {"en": "A walnut plant stand with three curved legs and a round shelf for the pot.", "ar": "حامل زرع من خشب الجوز بتلات رجول مقوسة ورف مدور للقصرية."}
   }
 ] /* PRODUCTS-JSON-END */;
