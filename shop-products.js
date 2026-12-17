@@ -244,7 +244,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "id": "panel-walnut-coffee-table",
     "section": "coffee-tables",
     "price": null,
-    "images": ["panel-walnut-coffee-table.jpg", "panel-walnut-coffee-table-2.jpg", "panel-walnut-coffee-table-3.jpg", "panel-walnut-coffee-table-4.jpg"],
+    "images": ["panel-walnut-coffee-table.jpg", "panel-walnut-coffee-table-2.jpg", "panel-walnut-coffee-table-3.jpg"],
     "name": {"en": "Panel Walnut Coffee Table", "ar": "ترابيزة قهوة جوز بألواح"},
     "desc": {"en": "A clear glass top resting on crossed walnut panels with soft rounded corners.", "ar": "سطح زجاج شفاف على ألواح خشب جوز متقاطعة بأركان مدورة ناعمة."}
   },
