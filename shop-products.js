@@ -38,7 +38,7 @@ const SECTIONS = [
   { id: 'tv-units', photo: 'black-walnut-tv-unit.jpg', short: { en: 'TV Units', ar: 'وحدات تلفزيون' }, name: { en: 'TV Units', ar: 'وحدات تلفزيون' },
     blurb: { en: 'Wall and floor units with storage and lighting.', ar: 'وحدات حائط وأرضية بتخزين وإضاءة.' },
     icon: '<rect x="5" y="3" width="14" height="8" rx="1"/><path d="M2 15h20v5H2zM12 15v5"/>' },
-  { id: 'coffee-tables', short: { en: 'Coffee Tables', ar: 'طاولات قهوة' }, name: { en: 'Coffee Tables', ar: 'طاولات قهوة' },
+  { id: 'coffee-tables', photo: 'lattice-glass-coffee-table.jpg', short: { en: 'Coffee Tables', ar: 'طاولات قهوة' }, name: { en: 'Coffee Tables', ar: 'طاولات قهوة' },
     blurb: { en: 'Centre tables for your living room.', ar: 'طاولات وسط لغرفة المعيشة.' },
     icon: '<path d="M3 11h18M5 11l-1 7M19 11l1 7M8 15h8"/>' },
   { id: 'pot-holders', short: { en: 'Pot Holders', ar: 'حوامل زرع' }, name: { en: 'Pot Holders', ar: 'حوامل زرع' },
@@ -215,5 +215,29 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["cane-magazine-side-table.jpg", "cane-magazine-side-table-2.jpg", "cane-magazine-side-table-3.jpg"],
     "name": {"en": "Cane Magazine Side Table", "ar": "ترابيزة جانبية بخوص ومكان للمجلات"},
     "desc": {"en": "A solid wood side table with a glass top and a woven cane rack underneath for books and magazines.", "ar": "ترابيزة جانبية من الخشب الطبيعي بسطح زجاج، وتحتها رف من الخوص المجدول للكتب والمجلات."}
+  },
+  {
+    "id": "capsule-glass-coffee-table",
+    "section": "coffee-tables",
+    "price": null,
+    "images": ["capsule-glass-coffee-table.jpg", "capsule-glass-coffee-table-2.jpg", "capsule-glass-coffee-table-3.jpg"],
+    "name": {"en": "Capsule Glass Coffee Table", "ar": "ترابيزة قهوة زجاج بقاعدة كبسولة"},
+    "desc": {"en": "A smoked glass top with rounded corners on a base of stacked capsule-shaped wood pieces.", "ar": "سطح زجاج فاميه بأركان مدورة على قاعدة من قطع خشب على شكل كبسولات فوق بعض."}
+  },
+  {
+    "id": "z-leg-walnut-coffee-table",
+    "section": "coffee-tables",
+    "price": null,
+    "images": ["z-leg-walnut-coffee-table.jpg", "z-leg-walnut-coffee-table-2.jpg", "z-leg-walnut-coffee-table-3.jpg"],
+    "name": {"en": "Z-Leg Walnut Coffee Table", "ar": "ترابيزة قهوة جوز برجل Z"},
+    "desc": {"en": "A clear glass top held by two walnut frames with Z-shaped legs.", "ar": "سطح زجاج شفاف ماسكينه إطارين من خشب الجوز برجول على شكل حرف Z."}
+  },
+  {
+    "id": "lattice-glass-coffee-table",
+    "section": "coffee-tables",
+    "price": null,
+    "images": ["lattice-glass-coffee-table.jpg", "lattice-glass-coffee-table-2.jpg", "lattice-glass-coffee-table-3.jpg"],
+    "name": {"en": "Lattice Glass Coffee Table", "ar": "ترابيزة قهوة زجاج بشبكة خشب"},
+    "desc": {"en": "A square glass top over a walnut lattice grid, standing on four solid wood block legs.", "ar": "سطح زجاج مربع فوق شبكة من خشب الجوز، على أربع رجول خشب مصمت."}
   }
 ] /* PRODUCTS-JSON-END */;
