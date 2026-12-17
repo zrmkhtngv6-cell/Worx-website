@@ -239,5 +239,13 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
     "images": ["lattice-glass-coffee-table.jpg", "lattice-glass-coffee-table-2.jpg", "lattice-glass-coffee-table-3.jpg"],
     "name": {"en": "Lattice Glass Coffee Table", "ar": "ترابيزة قهوة زجاج بشبكة خشب"},
     "desc": {"en": "A square glass top over a walnut lattice grid, standing on four solid wood block legs.", "ar": "سطح زجاج مربع فوق شبكة من خشب الجوز، على أربع رجول خشب مصمت."}
+  },
+  {
+    "id": "panel-walnut-coffee-table",
+    "section": "coffee-tables",
+    "price": null,
+    "images": ["panel-walnut-coffee-table.jpg", "panel-walnut-coffee-table-2.jpg", "panel-walnut-coffee-table-3.jpg"],
+    "name": {"en": "Panel Walnut Coffee Table", "ar": "ترابيزة قهوة جوز بألواح"},
+    "desc": {"en": "A clear glass top resting on crossed walnut panels with soft rounded corners.", "ar": "سطح زجاج شفاف على ألواح خشب جوز متقاطعة بأركان مدورة ناعمة."}
   }
 ] /* PRODUCTS-JSON-END */;
