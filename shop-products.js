@@ -62,7 +62,7 @@ const SECTIONS = [
 // The list between the PRODUCTS-JSON markers must stay valid JSON (double quotes, no comments,
 // no comma after the last item), because the card-payment Worker reads prices from it.
 // Photos go in assets/img/products/ (square works best): first = main photo, second = hover photo.
-// "price": null shows "Price on request" with an "Ask on WhatsApp" button instead of "Add to cart".
+// "price": null shows the "xxxx EGP" placeholder with an "Ask on WhatsApp" button instead of "Add to cart".
 // "oldPrice" shows a crossed-out price. "badge" shows a small label on the photo.
 //
 // Example:

@@ -123,7 +123,8 @@ onScroll();
 
 // ---------- Product grid ----------
 const priceHtml = p => {
-  if (!forSale(p)) return `<span class="price price--ask">${t.priceOnRequest}</span>`;
+  // Until real prices are added, products without one show the xxxx placeholder
+  if (!forSale(p)) return `<span class="price">${t.hidden}</span>`;
   if (!priceShown(p)) return `<span class="price">${t.hidden}</span>`;
   const old = p.oldPrice ? `<s>${t.money(p.oldPrice)}</s> ` : '';
   return `<span class="price">${old}${t.money(p.price)}</span>`;
