@@ -53,7 +53,7 @@ const SECTIONS = [
   { id: 'artworx', short: { en: 'ArtWORX', ar: 'ArtWORX' }, name: { en: 'ArtWORX', ar: 'ArtWORX' },
     blurb: { en: 'Wall art and decor pieces, designed by WORX.', ar: 'لوحات وقطع ديكور من تصميم WORX.' },
     icon: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M7 17l4-5 3 3 2-2 2 4zM9 8.5a1.5 1.5 0 1 0 0 .01"/>' },
-  { id: 'worx-kids', kind: 'kids', link: { en: 'https://zrmkhtngv6-cell.github.io/Worxkids/', ar: 'https://zrmkhtngv6-cell.github.io/Worxkids/ar.html' }, short: { en: 'WORX Kids', ar: 'WORX Kids' }, name: { en: 'WORX Kids', ar: 'WORX Kids' },
+  { id: 'worx-kids', kind: 'kids', link: { en: 'https://worxkids.com/', ar: 'https://worxkids.com/ar.html' }, short: { en: 'WORX Kids', ar: 'WORX Kids' }, name: { en: 'WORX Kids', ar: 'WORX Kids' },
     blurb: { en: "Wooden toys, kids' furniture and play areas by WORX.", ar: 'ألعاب خشبية وأثاث أطفال وأماكن لعب من WORX.' },
     icon: '<path d="M4 13h7v7H4zM13 13h7v7h-7zM8.5 4h7v7h-7z"/>' },
 ];
