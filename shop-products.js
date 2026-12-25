@@ -89,21 +89,21 @@ const SECTIONS = [
 //   }
 const PRODUCTS = /* PRODUCTS-JSON-START */ [
   {
-    "id": "cube-side-table", "section": "side-tables", "price": 5000,
+    "id": "cube-side-table", "section": "side-tables", "price": 3000,
     "size": {"w": 45, "d": 45, "h": 50},
     "images": ["cube-side-table.jpg", "cube-side-table-2.jpg", "cube-side-table-3.jpg"],
     "name": { "en": "Cube Side Table", "ar": "طاولة جانبية مكعب" },
     "desc": { "en": "A wooden cube with round cut-outs and a smoked glass top.", "ar": "مكعب خشب بفتحات دائرية وسطح زجاج مدخن." }
   },
   {
-    "id": "round-glass-side-table", "section": "side-tables", "price": 6000,
+    "id": "round-glass-side-table", "section": "side-tables", "price": 3500,
     "size": {"dia": 50, "h": 55},
     "images": ["round-glass-side-table.jpg", "round-glass-side-table-2.jpg"],
     "name": { "en": "Round Glass Side Table", "ar": "طاولة جانبية دائرية بزجاج" },
     "desc": { "en": "A round wooden frame on three rounded legs, with a tinted glass top.", "ar": "إطار خشب دائري على ثلاث أرجل مستديرة، بسطح زجاج ملوّن." }
   },
   {
-    "id": "square-glass-side-table", "section": "side-tables", "price": 10000,
+    "id": "square-glass-side-table", "section": "side-tables", "price": 9000,
     "size": {"w": 50, "d": 50, "h": 55},
     "images": ["square-glass-side-table.jpg", "square-glass-side-table-2.jpg"],
     "name": { "en": "Square Glass Side Table", "ar": "طاولة جانبية مربعة بزجاج" },
@@ -239,7 +239,7 @@ const PRODUCTS = /* PRODUCTS-JSON-START */ [
   {
     "id": "cane-magazine-side-table",
     "section": "side-tables",
-    "price": 8000,
+    "price": 6000,
     "size": {"w": 55, "d": 40, "h": 55},
     "images": ["cane-magazine-side-table.jpg", "cane-magazine-side-table-2.jpg", "cane-magazine-side-table-3.jpg"],
     "name": {"en": "Cane Magazine Side Table", "ar": "ترابيزة جانبية بخوص ومكان للمجلات"},
