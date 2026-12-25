@@ -19,6 +19,19 @@ const STORE = {
   deliveryCairo: 0,
   deliveryOutsideCairo: null,
   // Card payments: the address of the WORX payments Worker (see payments/README.md). Empty = card payment off.
+  // Promo codes: a fixed discount in EGP, one code per order. Only a hash of each code is stored here
+  // (make one with: python3 tools/promo_hash.py CODE). Optional expires: 'YYYY-MM-DD' = last day it works.
+  // The site can't tell if a code was already used: the code is written in the WhatsApp order, so check it there.
+  promoCodes: [
+    { amount: 2000, hash: 'fd7639f2d42a015aa3880b2261a666a3a49696ee1114803874c5c3e0e6e1b069' },
+    { amount: 3000, hash: '7f0d04801a3d2f81fa9894e13ce3c92fc7bb41bc14d2458c0932790a8b7dd720' },
+    { amount: 4000, hash: 'ccaa5076f8447612e6d3da9560605b8d98b8217d4bf1a516b74ead95eb692ef6' },
+    { amount: 5000, hash: '968f15f1b1061fa82d8d4e7267267cb2be61e20634009af23fc4b1961a35ad36' },
+    { amount: 6000, hash: 'df07e1834d985509e19f4d1032cdaf26f094760cc3bae008d187129cc209cdcf' },
+    { amount: 7000, hash: '45e7de1bd708b38365a5733d7a60ee0f8a7e381794297e7af3de289aafaf3875' },
+    { amount: 8000, hash: '9a4b49a55049efa1506a7574aae744e1edb609ac63ef20116c0e305d90ccd816' },
+    { amount: 16000, hash: '645acbde0040c8088e3eaff8a5a8f3e5db6f74b4e7456eedd5b543b06ab50d18' },
+  ],
   paymentsUrl: '', // paused; to switch card payments back on: 'https://worx-payment.worx-eg.workers.dev'
 };
 

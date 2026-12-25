@@ -400,3 +400,15 @@ h3 { font-size: 1.3rem; }
   .slider__dots button { width: 7px; height: 7px; }
   .slider__dots button[aria-current="true"] { width: 18px; }
 }
+
+/* Promo code */
+.checkout .promo { display: grid; gap: .3rem; }
+.checkout .promo > label { display: block; }
+.promo__row { display: flex; gap: .5rem; }
+.promo__row input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .05em; }
+.promo__row input[readonly] { background: #fffaf0; border-color: var(--gold); }
+.promo__row .btn { flex: none; }
+.promo__msg { margin: 0; font-size: .88rem; }
+.promo__msg.is-ok { color: #2f6b3a; font-weight: 600; }
+.promo__msg.is-bad { color: #a33a2b; }
+.promo__msg .link-btn { margin-inline-start: .4rem; font-weight: 400; }

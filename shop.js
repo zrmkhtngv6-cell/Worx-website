@@ -38,6 +38,10 @@ const STRINGS = {
     payFailed: 'The payment didn\'t go through. Please try again, or choose InstaPay.',
     payCancelled: 'Payment cancelled. Your cart is still here.',
     plusDelivery: ' + delivery',
+    promoOk: amount => `Code applied: ${amount} off`,
+    promoBad: "This code isn't valid. Check it and try again.",
+    promoExpired: 'This code has expired.',
+    promoRemove: 'Remove',
     waIntro: 'Hello WORX, I have a question about the shop.',
     waAsk: name => `Hello WORX, I'm interested in the ${name}. Could you send me the price and details?`,
     order: {
@@ -49,6 +53,7 @@ const STRINGS = {
       paymentAfter: 'Payment: InstaPay, after you confirm the delivery fee',
       paymentTotal: 'Payment: InstaPay, after you confirm the total',
       paymentPaid: (amount, ref) => `Payment: Card — PAID ${amount} online (Geidea, reference ${ref})`,
+      discount: 'Discount', promo: 'Promo code',
     },
   },
   ar: {
@@ -85,6 +90,10 @@ const STRINGS = {
     payFailed: 'لم تتم عملية الدفع. حاول مرة أخرى أو اختر إنستاباي.',
     payCancelled: 'تم إلغاء الدفع. سلتك لسه موجودة.',
     plusDelivery: ' + التوصيل',
+    promoOk: amount => `تم تطبيق الكود: خصم ${amount}`,
+    promoBad: 'الكود ده مش صحيح. راجعه وجرب تاني.',
+    promoExpired: 'الكود ده انتهت صلاحيته.',
+    promoRemove: 'إزالة',
     waIntro: 'مرحباً WORX، عندي سؤال عن المتجر.',
     waAsk: name => `مرحباً WORX، أنا مهتم بـ ${name}. هل يمكنكم إرسال السعر والتفاصيل؟`,
     order: {
@@ -96,6 +105,7 @@ const STRINGS = {
       paymentAfter: 'الدفع: إنستاباي، بعد تأكيد رسوم التوصيل',
       paymentTotal: 'الدفع: إنستاباي، بعد تأكيد الإجمالي',
       paymentPaid: (amount, ref) => `الدفع: بالكارت — تم دفع ${amount} أونلاين (Geidea، المرجع ${ref})`,
+      discount: 'الخصم', promo: 'كود الخصم',
     },
   },
 };
@@ -344,8 +354,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hid
 const CART_KEY = 'worx-shop-cart';
 let cart = {};
 let sentPayMode = null;
+// The promo code applied to this order: { code, amount } or null
+let promo = null;
 // Card payment is offered once the payments Worker is set up (STORE.paymentsUrl) and every price is shown
-const cardOn = () => !!STORE.paymentsUrl && pricesKnown();
+// (and not with a promo code: the payments Worker charges full prices)
+const cardOn = () => !!STORE.paymentsUrl && pricesKnown() && !promo;
 const payByCard = () => cardOn() && (views.checkout.querySelector('[name="method"]:checked') || {}).value === 'card';
 try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch { cart = {}; }
 // Drop anything that is no longer for sale
@@ -361,7 +374,9 @@ const subtotal = () => cartLines().reduce((sum, l) => sum + l.p.price * l.qty, 0
 const deliveryFee = () => ($('zone').value === 'outside' ? STORE.deliveryOutsideCairo : STORE.deliveryCairo);
 const deliveryKnown = () => typeof deliveryFee() === 'number';
 const deliveryText = () => (!deliveryKnown() ? t.deliveryLater : deliveryFee() === 0 ? t.free : t.money(deliveryFee()));
-const total = () => subtotal() + (deliveryKnown() ? deliveryFee() : 0);
+// A promo code takes a fixed amount off the products, never more than the products cost
+const discount = () => (promo && pricesKnown() ? Math.min(promo.amount, subtotal()) : 0);
+const total = () => subtotal() - discount() + (deliveryKnown() ? deliveryFee() : 0);
 const pricesKnown = () => cartLines().every(l => priceShown(l.p));
 const sumText = n => (pricesKnown() ? t.money(n) : t.hidden);
 const totalText = () => (pricesKnown() ? t.money(total()) + (deliveryKnown() ? '' : t.plusDelivery) : t.hidden);
@@ -402,6 +417,9 @@ function renderCart() {
       <button type="button" class="cart__remove" data-remove="${esc(key)}" aria-label="${t.remove}">×</button>
     </li>`).join('');
   $('subtotal').textContent = sumText(subtotal());
+  $('discountRow').hidden = !discount();
+  // The row is labelled Discount; in Arabic (right to left) a minus sign would land on the wrong side
+  $('discount').textContent = (lang === 'ar' ? '' : '−') + t.money(discount());
   // In the cart (before a zone is chosen) show the Cairo offer
   $('delivery').textContent = views.checkout.hidden && STORE.deliveryCairo === 0 ? t.freeCairo : deliveryText();
   document.querySelectorAll('.js-total').forEach(el => { el.textContent = totalText(); });
@@ -498,6 +516,53 @@ $('backToCart').addEventListener('click', () => showView('cart'));
 $('zone').addEventListener('change', renderCart);
 views.checkout.addEventListener('change', e => { if (e.target.name === 'method') renderCart(); });
 
+// Promo codes: only hashes are stored (STORE.promoCodes); same hashing as tools/promo_hash.py
+const promoNorm = code => code.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, '0');
+const promoHash = async code => {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(promoNorm(code)), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('worx-promo-v1'), iterations: 150000 }, key, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+};
+const promoMsg = (text, ok) => {
+  const el = $('promoMsg');
+  el.innerHTML = text;
+  el.className = 'promo__msg' + (ok ? ' is-ok' : ' is-bad');
+  el.hidden = !text;
+};
+const clearPromo = () => {
+  promo = null;
+  $('promoInput').value = '';
+  $('promoInput').readOnly = false;
+  $('promoApply').hidden = false;
+  promoMsg('');
+};
+const applyPromo = async () => {
+  const code = $('promoInput').value.trim();
+  if (!promoNorm(code)) return;
+  $('promoApply').disabled = true;
+  let found;
+  try {
+    const hash = await promoHash(code);
+    found = (STORE.promoCodes || []).find(c => c.hash === hash);
+  } catch { found = null; }
+  $('promoApply').disabled = false;
+  if (!found) { promoMsg(t.promoBad); return; }
+  // expires is the last day the code works (Cairo time)
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  if (found.expires && today > found.expires) { promoMsg(t.promoExpired); return; }
+  promo = { code: code.toUpperCase(), amount: found.amount };
+  $('promoInput').value = promo.code;
+  $('promoInput').readOnly = true;
+  $('promoApply').hidden = true;
+  promoMsg(`${t.promoOk(t.money(found.amount))} <button type="button" class="link-btn" id="promoRemove">${t.promoRemove}</button>`, true);
+  views.checkout.querySelector('[value="instapay"]').checked = true;
+  renderCart();
+};
+$('promoApply').addEventListener('click', applyPromo);
+$('promoInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyPromo(); } });
+$('promoMsg').addEventListener('click', e => { if (e.target.id === 'promoRemove') { clearPromo(); renderCart(); } });
+
 // The order as a WhatsApp message
 const orderMessage = (id, data, paymentLine) => [
   t.order.title(id),
@@ -505,6 +570,7 @@ const orderMessage = (id, data, paymentLine) => [
   ...cartLines().map(({ p, qty }) => `${qty} × ${p.name[lang]} — ${priceShown(p) ? t.money(p.price * qty) : t.hidden}`),
   '',
   `${t.order.subtotal}: ${sumText(subtotal())}`,
+  discount() ? `${t.order.discount}: ${lang === 'ar' ? '' : '−'}${t.money(discount())} (${t.order.promo}: ${promo.code})` : null,
   `${t.order.delivery}: ${deliveryText()}`,
   `${t.order.total}: ${totalText()}`,
   '',
@@ -521,6 +587,7 @@ const newOrderId = () => 'WX-' + Date.now().toString(36).slice(-6).toUpperCase()
 const finishOrder = (id, view) => {
   document.querySelectorAll('.js-order-id').forEach(el => { el.textContent = id; });
   cart = {};
+  clearPromo();
   saveCart();
   views.checkout.reset();
   showView(view);

@@ -220,6 +220,14 @@
           <label>Area<input name="area" autocomplete="address-level2" placeholder="e.g. New Cairo, Maadi" required></label>
           <label>Address<textarea name="address" rows="2" autocomplete="street-address" required></textarea></label>
           <label>Notes (optional)<input name="notes"></label>
+          <div class="promo">
+            <label for="promoInput">Promo code (optional)</label>
+            <div class="promo__row">
+              <input id="promoInput" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr">
+              <button type="button" class="btn btn--soft" id="promoApply">Apply</button>
+            </div>
+            <p class="promo__msg" id="promoMsg" role="status" hidden></p>
+          </div>
 
           <fieldset class="method" id="methodBox" hidden>
             <legend>Payment method</legend>
@@ -271,6 +279,7 @@
       <div class="drawer__foot" id="cartFoot" hidden>
         <dl class="totals">
           <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+          <div id="discountRow" hidden><dt>Discount</dt><dd id="discount"></dd></div>
           <div><dt>Delivery</dt><dd id="delivery"></dd></div>
           <div class="totals__total"><dt>Total</dt><dd class="js-total"></dd></div>
         </dl>
